@@ -450,6 +450,59 @@
     </div>
   </div>
 
+  <!-- Floating Deal Alerts Trigger -->
+  <button
+    id="btn-pop-open"
+    type="button"
+    aria-label="Open Deal Alerts popup"
+    class="fixed right-4 bottom-4 z-40 inline-flex items-center gap-2 px-4 py-2.5 rounded-full text-xs font-bold shadow-2xl border cursor-pointer"
+    style="background: var(--obsidian); color: var(--gold-light); border-color: rgba(230,191,134,0.45);"
+  >
+    🔔 Deal Alerts
+  </button>
+
+  <!-- Dual Email + WhatsApp Subscriber Popup -->
+  <div
+    id="sub-popup"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="sub-popup-title"
+    class="hidden fixed inset-0 z-50 bg-black/65 backdrop-blur-sm flex items-center justify-center p-4"
+  >
+    <div class="w-full max-w-md bg-white text-[#13202e] rounded-2xl overflow-hidden shadow-2xl border border-[#c68a3e]/30">
+      <div class="relative p-6 text-white" style="background: var(--obsidian);">
+        <button id="sub-pop-close" type="button" aria-label="Close popup" class="absolute top-4 right-4 px-2 py-1 rounded-lg text-xs border border-white/25 bg-white/10 text-white cursor-pointer">✕</button>
+        <div class="text-[0.68rem] uppercase tracking-[0.2em] font-semibold mb-1" style="color: var(--gold-light);">🔔 Early-Bird Access</div>
+        <h3 id="sub-popup-title" class="font-serif-disp text-3xl font-semibold leading-tight pr-6">Get Snowfall &amp; Secret Fare Drops First</h3>
+        <p class="text-xs text-white/75 mt-1.5">Join via WhatsApp, Email, or both — one curated alert per week, zero spam.</p>
+      </div>
+
+      <form id="sub-pop-form" class="p-6 space-y-3.5 text-xs">
+        <div>
+          <label for="pop-wa" class="block uppercase tracking-wider font-semibold text-[#526070] mb-1">WhatsApp Number (+91)</label>
+          <input id="pop-wa" type="tel" placeholder="98112 23344" class="w-full px-3.5 py-2.5 rounded-lg border border-[#e8e2d8] text-sm" />
+        </div>
+        <div>
+          <label for="pop-em" class="block uppercase tracking-wider font-semibold text-[#526070] mb-1">Email Address</label>
+          <input id="pop-em" type="email" placeholder="you@example.in" class="w-full px-3.5 py-2.5 rounded-lg border border-[#e8e2d8] text-sm" />
+        </div>
+        <div>
+          <label for="pop-pref" class="block uppercase tracking-wider font-semibold text-[#526070] mb-1">Preferred Destinations</label>
+          <select id="pop-pref" class="w-full px-3.5 py-2.5 rounded-lg border border-[#e8e2d8] text-sm bg-white">
+            <option>All Deals</option>
+            <option>Uttarakhand Snow</option>
+            <option>Domestic India</option>
+            <option>Southeast Asia</option>
+            <option>Middle East</option>
+          </select>
+        </div>
+        <div id="pop-msg" class="hidden rounded-lg p-3 text-xs font-semibold"></div>
+        <button type="submit" class="gold-btn w-full py-3 rounded-lg text-sm font-bold cursor-pointer">Unlock Deal Alerts</button>
+        <button id="sub-pop-skip" type="button" class="w-full text-center text-xs text-[#526070] hover:underline cursor-pointer py-1">No thanks, maybe later</button>
+      </form>
+    </div>
+  </div>
+
   <script>
     const PACKAGES = [
       // Uttarakhand Flagship
@@ -669,6 +722,62 @@
       out.textContent = `You're in! Priority ${pref} drops will be sent to your ${subMode === 'whatsapp' ? 'WhatsApp' : 'email'}. Unsubscribe anytime.`;
       out.classList.remove('hidden');
       e.target.reset();
+    });
+
+    // Email + WhatsApp Subscriber Popup (auto-opens once per session after 7s)
+    const popEl = document.getElementById('sub-popup');
+    const popOpenBtn = document.getElementById('btn-pop-open');
+    const popMsg = document.getElementById('pop-msg');
+    function openSubPopup() {
+      popEl.classList.remove('hidden');
+      popOpenBtn.classList.add('hidden');
+      popMsg.classList.add('hidden');
+    }
+    function closeSubPopup() {
+      popEl.classList.add('hidden');
+      popOpenBtn.classList.remove('hidden');
+      try { sessionStorage.setItem('dp_sub_pop_seen', '1'); } catch {}
+    }
+    popOpenBtn.onclick = openSubPopup;
+    document.getElementById('sub-pop-close').onclick = closeSubPopup;
+    document.getElementById('sub-pop-skip').onclick = closeSubPopup;
+    popEl.addEventListener('click', e => { if (e.target === popEl) closeSubPopup(); });
+    window.addEventListener('keydown', e => { if (e.key === 'Escape' && !popEl.classList.contains('hidden')) closeSubPopup(); });
+    try {
+      if (!sessionStorage.getItem('dp_sub_pop_seen')) {
+        setTimeout(() => {
+          if (document.getElementById('pkg-modal').classList.contains('hidden')) openSubPopup();
+        }, 7000);
+      }
+    } catch {}
+    document.getElementById('sub-pop-form').addEventListener('submit', e => {
+      e.preventDefault();
+      const wa = document.getElementById('pop-wa').value.trim();
+      const em = document.getElementById('pop-em').value.trim();
+      const pref = document.getElementById('pop-pref').value;
+      if (!wa && !em) {
+        popMsg.className = 'rounded-lg p-3 text-xs font-semibold bg-[#fef3f2] text-[#b42318]';
+        popMsg.textContent = 'Please enter your WhatsApp number, email address, or both.';
+        return;
+      }
+      if (wa) {
+        const d = wa.replace(/\D/g, '');
+        if (!((d.length === 10 && /^[6-9]/.test(d)) || (d.length === 11 && /^0[6-9]/.test(d)) || (d.length === 12 && /^91[6-9]/.test(d)))) {
+          popMsg.className = 'rounded-lg p-3 text-xs font-semibold bg-[#fef3f2] text-[#b42318]';
+          popMsg.textContent = 'Enter a valid 10-digit Indian WhatsApp number starting with 6–9.';
+          return;
+        }
+      }
+      if (em && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em)) {
+        popMsg.className = 'rounded-lg p-3 text-xs font-semibold bg-[#fef3f2] text-[#b42318]';
+        popMsg.textContent = 'Please enter a valid email address.';
+        return;
+      }
+      const ch = [wa && 'WhatsApp', em && 'Email'].filter(Boolean).join(' & ');
+      popMsg.className = 'rounded-lg p-3 text-xs font-semibold bg-[#e6f2ef] text-[#144a42]';
+      popMsg.textContent = `You're in! Priority ${pref} drops will arrive on your ${ch}.`;
+      e.target.reset();
+      try { sessionStorage.setItem('dp_sub_pop_seen', '1'); } catch {}
     });
 
     setSearchTab('packages');

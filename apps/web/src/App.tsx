@@ -1,6 +1,7 @@
 import { useEffect } from 'react';
 import { BrowserRouter, Route, Routes, useLocation } from 'react-router-dom';
 import { Footer, Navbar } from './components/Layout';
+import { SubscribePopup } from './components/SubscribePopup';
 import { HomePage } from './pages/HomePage';
 import { NotFoundPage } from './pages/NotFoundPage';
 import { PackageDetailPage } from './pages/PackageDetailPage';
@@ -36,6 +37,7 @@ export function App() {
         <Route path="*" element={<NotFoundPage />} />
       </Routes>
       <Footer />
+      <SubscribePopup />
     </BrowserRouter>
   );
 }

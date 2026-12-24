@@ -1,0 +1,583 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DoonPeak Journeys — Sales &amp; Operations Agent Panel</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
+  <style>
+    :root {
+      --navy: #0f2133;
+      --navy-soft: #172e45;
+      --brass: #c68a3e;
+      --brass-light: #e6bf86;
+      --pine: #144a42;
+      --pine-bg: #e6f2ef;
+      --bg: #f4f5f7;
+      --card: #ffffff;
+      --ink: #13202e;
+      --muted: #526070;
+      --border: #e3e6eb;
+      --amber: #92400e;
+      --amber-bg: #fef3c7;
+      --red: #b42318;
+      --red-bg: #fef3f2;
+    }
+    * { box-sizing: border-box; }
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      margin: 0;
+      -webkit-font-smoothing: antialiased;
+    }
+    .font-serif-disp { font-family: 'Cormorant Garamond', Georgia, serif; }
+    .h-scroll::-webkit-scrollbar { height: 7px; }
+    .h-scroll::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 99px; }
+  </style>
+</head>
+<body>
+  <!-- Header -->
+  <header class="sticky top-0 z-30 text-white border-b border-white/10" style="background: var(--navy);">
+    <div class="max-w-[1600px] mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <div class="w-9 h-9 rounded-lg flex items-center justify-center font-bold text-sm shrink-0" style="background: var(--brass); color: #0b1826;">D</div>
+        <div>
+          <div class="font-semibold text-sm leading-tight">DoonPeak Agent Panel</div>
+          <div class="text-[0.7rem] text-white/65">Dehradun Operations Desk · Multi-Channel Lead &amp; WhatsApp Pipeline</div>
+        </div>
+      </div>
+
+      <nav class="flex flex-wrap items-center gap-1.5 text-xs">
+        <button type="button" data-tab="pipeline" class="tab-btn px-3 py-1.5 rounded-lg font-semibold border border-white/15 cursor-pointer">Lead Pipeline</button>
+        <button type="button" data-tab="whatsapp" class="tab-btn px-3 py-1.5 rounded-lg font-semibold border border-white/15 cursor-pointer">WhatsApp &amp; Follow-Ups</button>
+        <button type="button" data-tab="bookings" class="tab-btn px-3 py-1.5 rounded-lg font-semibold border border-white/15 cursor-pointer">Bookings &amp; Sources</button>
+        <button type="button" data-tab="subscribers" class="tab-btn px-3 py-1.5 rounded-lg font-semibold border border-white/15 cursor-pointer">Deal-Alert Subscribers</button>
+      </nav>
+
+      <div class="flex items-center gap-2 text-xs">
+        <button id="btn-new-lead" type="button" class="px-3 py-1.5 rounded-lg font-bold cursor-pointer" style="background: var(--brass); color: #0b1826;">+ Add Walk-in / Call</button>
+        <a href="../" class="px-3 py-1.5 rounded-lg font-semibold border border-white/25 text-white/90 hover:text-white">Client Site ↗</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-[1600px] mx-auto px-4 sm:px-6 py-5 space-y-5">
+    <!-- Toast -->
+    <div id="toast" class="hidden fixed bottom-5 right-5 z-50 px-4 py-2.5 rounded-lg text-xs font-semibold shadow-xl" style="background: var(--navy); color: var(--brass-light);"></div>
+
+    <!-- 5-Minute Callback SLA Alert Bar -->
+    <div id="sla-banner" class="rounded-xl border border-[#fdba74] bg-[#fff7ed] px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+      <div class="text-xs sm:text-sm">
+        <strong class="text-[#9a3412]">5-Minute Callback SLA Active</strong>
+        <div class="text-[#7c2d12] text-xs mt-0.5" id="sla-text">Checking waiting enquiries…</div>
+      </div>
+      <div class="flex items-center gap-2">
+        <button id="btn-open-sla" type="button" class="px-3 py-1.5 rounded-lg text-xs font-semibold border border-[#f59e0b] bg-white text-[#9a3412] cursor-pointer">Inspect Lead</button>
+        <button id="btn-ack-sla" type="button" class="px-3.5 py-1.5 rounded-lg text-xs font-bold text-white cursor-pointer" style="background: var(--navy);">Mark Called</button>
+      </div>
+    </div>
+
+    <!-- KPI Strip -->
+    <section class="grid grid-cols-2 lg:grid-cols-5 gap-3">
+      <div class="bg-white rounded-xl border border-[var(--border)] p-4">
+        <div class="text-[0.68rem] uppercase tracking-wider font-semibold text-[var(--muted)]">Active Pipeline Value</div>
+        <div class="text-xl font-bold mt-1" id="kpi-val">₹0</div>
+      </div>
+      <div class="bg-white rounded-xl border border-[var(--border)] p-4">
+        <div class="text-[0.68rem] uppercase tracking-wider font-semibold text-[var(--muted)]">Total Leads (+91 Dedup)</div>
+        <div class="text-xl font-bold mt-1" id="kpi-leads">0</div>
+      </div>
+      <div class="bg-white rounded-xl border border-[var(--border)] p-4">
+        <div class="text-[0.68rem] uppercase tracking-wider font-semibold text-[var(--muted)]">Token Paid / Confirmed</div>
+        <div class="text-xl font-bold mt-1" style="color: var(--pine);" id="kpi-won">0</div>
+      </div>
+      <div class="bg-white rounded-xl border border-[var(--border)] p-4">
+        <div class="text-[0.68rem] uppercase tracking-wider font-semibold text-[var(--muted)]">WhatsApp Conversations</div>
+        <div class="text-xl font-bold mt-1" id="kpi-wa">0</div>
+      </div>
+      <div class="bg-white rounded-xl border border-[var(--border)] p-4 col-span-2 lg:col-span-1">
+        <div class="text-[0.68rem] uppercase tracking-wider font-semibold text-[var(--muted)]">Deal-Alert Subscribers</div>
+        <div class="text-xl font-bold mt-1" style="color: #7d521b;" id="kpi-subs">0</div>
+      </div>
+    </section>
+
+    <!-- Round-Robin Specialist Roster -->
+    <section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3" id="agent-roster"></section>
+
+    <!-- Filter bar for Pipeline -->
+    <div id="pipeline-filters" class="flex flex-wrap items-center justify-between gap-2 text-xs">
+      <div class="flex flex-wrap items-center gap-1.5" id="region-filter-row"></div>
+      <div class="flex items-center gap-2">
+        <input id="lead-search" type="search" placeholder="Search name, +91 phone, destination…" class="px-3 py-1.5 rounded-lg border border-[var(--border)] bg-white text-xs w-60" />
+      </div>
+    </div>
+
+    <!-- TAB 1: 7-STAGE KANBAN -->
+    <section id="view-pipeline">
+      <div class="h-scroll flex gap-3 overflow-x-auto pb-3 items-start" id="kanban-board"></div>
+    </section>
+
+    <!-- TAB 2: WHATSAPP & FOLLOW-UPS -->
+    <section id="view-whatsapp" class="hidden space-y-4">
+      <div class="bg-white rounded-xl border border-[var(--border)] overflow-x-auto">
+        <div class="px-4 py-3 font-bold text-sm border-b border-[var(--border)]">Automated Follow-Up Schedule (24h, 72h &amp; 48h Pre-Trip)</div>
+        <table class="w-full text-xs border-collapse">
+          <thead>
+            <tr class="bg-[#f9fafb] text-[var(--muted)] uppercase text-[0.68rem] tracking-wider text-left">
+              <th class="px-4 py-2.5">Traveler</th><th class="px-4 py-2.5">Follow-Up Step</th><th class="px-4 py-2.5">Channel</th><th class="px-4 py-2.5">Status</th><th class="px-4 py-2.5">Action</th>
+            </tr>
+          </thead>
+          <tbody id="drip-tbody"></tbody>
+        </table>
+      </div>
+
+      <div class="bg-white rounded-xl border border-[var(--border)] overflow-x-auto">
+        <div class="px-4 py-3 font-bold text-sm border-b border-[var(--border)]">WhatsApp Conversation Log (Meta Ads + Website + Manual)</div>
+        <table class="w-full text-xs border-collapse">
+          <thead>
+            <tr class="bg-[#f9fafb] text-[var(--muted)] uppercase text-[0.68rem] tracking-wider text-left">
+              <th class="px-4 py-2.5">Direction</th><th class="px-4 py-2.5">Phone</th><th class="px-4 py-2.5">Type</th><th class="px-4 py-2.5">Message Preview</th><th class="px-4 py-2.5">Status</th>
+            </tr>
+          </thead>
+          <tbody id="wa-tbody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- TAB 3: BOOKINGS & SOURCES -->
+    <section id="view-bookings" class="hidden space-y-4">
+      <div class="bg-white rounded-xl border border-[var(--border)] overflow-x-auto">
+        <div class="px-4 py-3 font-bold text-sm border-b border-[var(--border)]">Lead Source Attribution (Meta WhatsApp, Google Ads, Website, Walk-ins)</div>
+        <table class="w-full text-xs border-collapse">
+          <thead>
+            <tr class="bg-[#f9fafb] text-[var(--muted)] uppercase text-[0.68rem] tracking-wider text-left">
+              <th class="px-4 py-2.5">Entry Channel</th><th class="px-4 py-2.5">Campaign</th><th class="px-4 py-2.5">Leads</th><th class="px-4 py-2.5">Pipeline Value</th>
+            </tr>
+          </thead>
+          <tbody id="source-tbody"></tbody>
+        </table>
+      </div>
+
+      <div class="bg-white rounded-xl border border-[var(--border)] overflow-x-auto">
+        <div class="px-4 py-3 font-bold text-sm border-b border-[var(--border)]">Confirmed Bookings &amp; GST Tax Vouchers</div>
+        <table class="w-full text-xs border-collapse">
+          <thead>
+            <tr class="bg-[#f9fafb] text-[var(--muted)] uppercase text-[0.68rem] tracking-wider text-left">
+              <th class="px-4 py-2.5">Ref</th><th class="px-4 py-2.5">Traveler</th><th class="px-4 py-2.5">Trip</th><th class="px-4 py-2.5">Paid / Total (INR)</th><th class="px-4 py-2.5">Status</th>
+            </tr>
+          </thead>
+          <tbody id="booking-tbody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- TAB 4: DEAL-ALERT SUBSCRIBERS -->
+    <section id="view-subscribers" class="hidden">
+      <div class="bg-white rounded-xl border border-[var(--border)] overflow-x-auto">
+        <div class="px-4 py-3 font-bold text-sm border-b border-[var(--border)] flex flex-wrap justify-between gap-2">
+          <span>Early-Bird Deal-Alert Subscribers (Broadcast List)</span>
+          <span class="text-xs font-normal text-[var(--muted)]">Deduplicated by +91 WhatsApp / Email</span>
+        </div>
+        <table class="w-full text-xs border-collapse">
+          <thead>
+            <tr class="bg-[#f9fafb] text-[var(--muted)] uppercase text-[0.68rem] tracking-wider text-left">
+              <th class="px-4 py-2.5">Channel</th><th class="px-4 py-2.5">Contact</th><th class="px-4 py-2.5">Interest Region</th><th class="px-4 py-2.5">Source</th><th class="px-4 py-2.5">Status</th>
+            </tr>
+          </thead>
+          <tbody id="subs-tbody"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <!-- Lead Inspector Drawer -->
+  <div id="drawer-bg" class="hidden fixed inset-0 z-40 bg-black/45 flex justify-end">
+    <aside class="w-full max-w-lg h-full bg-white p-5 overflow-y-auto space-y-4 shadow-2xl" id="drawer-body"></aside>
+  </div>
+
+  <!-- Mandatory Loss Reason Modal -->
+  <div id="loss-modal" role="dialog" aria-modal="true" class="hidden fixed inset-0 z-50 bg-black/55 flex items-center justify-center p-4">
+    <div class="bg-white rounded-xl max-w-sm w-full p-5 space-y-3 text-xs shadow-2xl">
+      <h3 class="text-sm font-bold">Mandatory Loss Reason</h3>
+      <p class="text-[var(--muted)]">Please record why this enquiry could not be converted before marking it Lost.</p>
+      <select id="loss-preset" class="w-full px-3 py-2 rounded-lg border border-[var(--border)] bg-white">
+        <option value="">Choose common reason or type below…</option>
+        <option>Budget mismatch</option>
+        <option>Dates postponed</option>
+        <option>Booked elsewhere</option>
+        <option>No response after 3 follow-ups</option>
+        <option>Visa / Passport not ready</option>
+      </select>
+      <input id="loss-input" placeholder="Or enter exact reason…" class="w-full px-3 py-2 rounded-lg border border-[var(--border)]" />
+      <div class="flex justify-end gap-2">
+        <button id="loss-cancel" type="button" class="px-3 py-1.5 rounded-lg border border-[var(--border)] cursor-pointer">Cancel</button>
+        <button id="loss-confirm" type="button" class="px-3.5 py-1.5 rounded-lg font-bold text-white cursor-pointer" style="background: var(--red);">Confirm Lost</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Add Walk-in / Direct Call Lead Modal -->
+  <div id="new-modal" role="dialog" aria-modal="true" class="hidden fixed inset-0 z-50 bg-black/55 flex items-center justify-center p-4">
+    <form id="new-lead-form" class="bg-white rounded-xl max-w-md w-full p-5 space-y-3 text-xs shadow-2xl">
+      <div class="flex justify-between items-center">
+        <h3 class="text-base font-bold">Add Walk-in / Phone / WhatsApp Enquiry</h3>
+        <button id="new-cancel" type="button" class="px-2 py-1 rounded border border-[var(--border)] cursor-pointer">Close</button>
+      </div>
+      <div class="grid grid-cols-2 gap-2.5">
+        <div class="col-span-2"><label class="block font-semibold text-[var(--muted)] mb-1">Traveler Name</label><input id="nl-name" required placeholder="e.g. Meenakshi Rawat" class="w-full px-3 py-2 rounded-lg border border-[var(--border)]" /></div>
+        <div><label class="block font-semibold text-[var(--muted)] mb-1">Mobile (+91)</label><input id="nl-phone" required placeholder="9811223344" class="w-full px-3 py-2 rounded-lg border border-[var(--border)]" /></div>
+        <div><label class="block font-semibold text-[var(--muted)] mb-1">Entry Channel</label><select id="nl-source" class="w-full px-3 py-2 rounded-lg border border-[var(--border)] bg-white"><option>Meta Click-to-WhatsApp</option><option>Direct Phone Call</option><option>Dehradun Walk-in</option><option>Website Quote Form</option><option>Referral</option></select></div>
+        <div><label class="block font-semibold text-[var(--muted)] mb-1">Region</label><select id="nl-region" class="w-full px-3 py-2 rounded-lg border border-[var(--border)] bg-white"><option>Uttarakhand</option><option>Domestic India</option><option>Southeast Asia</option><option>Middle East</option></select></div>
+        <div><label class="block font-semibold text-[var(--muted)] mb-1">Est. Value (INR)</label><input id="nl-amt" type="number" value="65000" class="w-full px-3 py-2 rounded-lg border border-[var(--border)]" /></div>
+        <div class="col-span-2"><label class="block font-semibold text-[var(--muted)] mb-1">Trip / Enquiry Summary</label><input id="nl-trip" required placeholder="e.g. Auli 4N/5D Luxury, 2 Adults" class="w-full px-3 py-2 rounded-lg border border-[var(--border)]" /></div>
+      </div>
+      <button type="submit" class="w-full py-2.5 rounded-lg font-bold text-sm cursor-pointer" style="background: var(--navy); color: var(--brass-light);">Save &amp; Auto-Assign Specialist</button>
+    </form>
+  </div>
+
+  <script>
+    const STAGES = ['New Lead', 'WhatsApp Itinerary Sent', 'Follow-up Scheduled', 'Custom Quote', 'Token Paid', 'Confirmed', 'Lost'];
+    const AGENTS = [
+      { id: 'a1', name: 'Arjun Rawat', desk: 'Uttarakhand Garhwal', shift: '08:30–17:30 IST', langs: 'EN · HI · Garhwali' },
+      { id: 'a2', name: 'Kavya Negi', desk: 'Uttarakhand Kumaon', shift: '09:30–18:30 IST', langs: 'EN · HI · Kumaoni' },
+      { id: 'a3', name: 'Rohan Bisht', desk: 'Domestic India & Flights', shift: '10:30–19:30 IST', langs: 'EN · HI · Garhwali' },
+      { id: 'a4', name: 'Meera Joshi', desk: 'SE Asia & Middle East', shift: '12:00–21:00 IST', langs: 'EN · HI · Kumaoni' },
+    ];
+    let rr = 0;
+
+    let LEADS = [
+      { id: 'l1', name: 'Aarav Sharma', phone: '+919811223344', email: 'aarav.s@example.in', region: 'Uttarakhand', trip: 'Auli & Joshimath Signature Ski (4N/5D)', tier: 'Luxury', pax: '2 Adults', amt: 98488, stage: 'Custom Quote', intent: 'Hot', source: 'Google Search Ad', campaign: 'uttarakhand_winter', agent: 'Arjun Rawat', dup: 1, slaAck: false, lossReason: '', msgs: [{ dir: 'OUT', tpl: 'Instant Welcome', text: 'Namaste Aarav! Your Auli Luxury brochure & quote (₹98,488 incl. GST) are attached. Arjun Rawat will call within 5 minutes.' }, { dir: 'IN', tpl: 'WhatsApp Reply', text: 'Please include Dehradun airport Innova Crysta pickup.' }], log: ['Round-robin assigned to Arjun Rawat (5-min SLA active)', 'Merged repeat enquiry (+91 dedup)'] },
+      { id: 'l2', name: 'Sneha Kulkarni', phone: '+919820445566', email: 'sneha.k@example.in', region: 'Uttarakhand', trip: 'Chopta-Tungnath Snow Expedition (3N/4D)', tier: '4-Star', pax: '4 Adults', amt: 97121, stage: 'WhatsApp Itinerary Sent', intent: 'Hot', source: 'Meta Click-to-WhatsApp', campaign: 'chopta_snow_reels', agent: 'Kavya Negi', dup: 0, slaAck: false, lossReason: '', msgs: [{ dir: 'IN', tpl: 'Meta Ad Tap', text: 'Hi! Saw your Chopta reel — need pricing for 4 adults around Jan 24.' }, { dir: 'OUT', tpl: 'Instant Menu', text: 'Welcome Sneha! Kavya Negi has received your Chopta request & sent the 4-day PDF itinerary.' }], log: ['Arrived directly on WhatsApp (no website visit)', 'Auto-assigned to Kavya Negi'] },
+      { id: 'l3', name: 'Harshvardhan Patel', phone: '+919898112200', email: 'harsh.p@example.in', region: 'Middle East', trip: 'Dubai Marina & Abu Dhabi Luxury (5N/6D)', tier: '4-Star', pax: '2A + 1C', amt: 184500, stage: 'Follow-up Scheduled', intent: 'Hot', source: 'Meta Click-to-WhatsApp', campaign: 'dubai_winter_family', agent: 'Meera Joshi', dup: 0, slaAck: true, lossReason: '', msgs: [{ dir: 'IN', tpl: 'Meta Ad Tap', text: 'Need Dubai + Abu Dhabi with visa and Burj Khalifa tickets.' }, { dir: 'OUT', tpl: 'Visa Checklist', text: 'Hi Harshvardhan! Shared passport/visa checklist + flight options ex-DEL.' }], log: ['SLA acknowledged within 3m 10s', 'Passport checklist shared on WhatsApp'] },
+      { id: 'l4', name: 'Divya Menon', phone: '+919945001122', email: 'divya.m@example.in', region: 'Domestic India', trip: 'Royal Rajasthan Palaces (5N/6D)', tier: 'Luxury', pax: '2 Adults', amt: 126000, stage: 'New Lead', intent: 'Warm', source: 'Website Quote Form', campaign: 'india_heritage', agent: 'Rohan Bisht', dup: 0, slaAck: false, lossReason: '', msgs: [{ dir: 'OUT', tpl: 'Instant Welcome', text: 'Namaste Divya! Shared Rajasthan Palace outline. Rohan Bisht will call shortly.' }], log: ['Lead captured from Website Quote Form'] },
+      { id: 'l5', name: 'Vikram Sethi', phone: '+919810334455', email: 'vikram.s@example.in', region: 'Southeast Asia', trip: 'Bali Private Pool Villa Escape (6N/7D)', tier: 'Luxury', pax: '2 Adults', amt: 178500, stage: 'Token Paid', intent: 'Hot', source: 'Google Search Ad', campaign: 'bali_honeymoon', agent: 'Meera Joshi', dup: 1, slaAck: true, lossReason: '', msgs: [{ dir: 'OUT', tpl: 'Booking Confirmation', text: 'Booking DP26207565 confirmed! Token ₹44,600 received. Voucher PDF attached.' }], log: ['25% token received', 'Automated follow-up drips cancelled', '48h pre-trip reminder queued'] },
+      { id: 'l6', name: 'Tanvi Verma', phone: '+919717889900', email: 'tanvi.v@example.in', region: 'Uttarakhand', trip: 'Rishikesh & Shivpuri Glamping (3N/4D)', tier: '4-Star', pax: '3 Adults', amt: 61422, stage: 'Confirmed', intent: 'Warm', source: 'Direct Phone Call', campaign: 'direct', agent: 'Arjun Rawat', dup: 0, slaAck: true, lossReason: '', msgs: [{ dir: 'OUT', tpl: 'Voucher Sent', text: 'Confirmed! Camp allocation & chauffeur details shared for Jan 9.' }], log: ['Full settlement received', 'Confirmed with Shivpuri river pavilion'] },
+      { id: 'l7', name: 'Nikhil Arora', phone: '+919871556677', email: 'nikhil.a@example.in', region: 'Domestic India', trip: 'Kashmir Winter Wonderland (5N/6D)', tier: '4-Star', pax: '4 Adults', amt: 147000, stage: 'Custom Quote', intent: 'Flight/Hotel Quote', source: 'Website Quote Form', campaign: 'kashmir_snow', agent: 'Rohan Bisht', dup: 0, slaAck: true, lossReason: '', msgs: [{ dir: 'OUT', tpl: 'Flight + Hotel Quote', text: 'Shared DEL–SXR flights + Dal Lake houseboat + Gulmarg resort quote.' }], log: ['Custom flight-inclusive quote sent'] },
+    ];
+
+    let DRIPS = [
+      { id: 'd1', name: 'Aarav Sharma', trip: 'Auli Luxury (4N/5D)', step: '24h Room-Hold Reminder', channel: 'WhatsApp', status: 'scheduled' },
+      { id: 'd2', name: 'Sneha Kulkarni', trip: 'Chopta Snow (3N/4D)', step: '24h Snow Update & Perk', channel: 'WhatsApp', status: 'scheduled' },
+      { id: 'd3', name: 'Harshvardhan Patel', trip: 'Dubai Luxury (5N/6D)', step: '72h Visa & Fare Reminder', channel: 'WhatsApp', status: 'scheduled' },
+      { id: 'd4', name: 'Vikram Sethi', trip: 'Bali Pool Villa (6N/7D)', step: '48h Pre-Trip Checklist', channel: 'WhatsApp', status: 'scheduled' },
+      { id: 'd5', name: 'Tanvi Verma', trip: 'Rishikesh Glamping (3N/4D)', step: '48h Chauffeur Dispatch', channel: 'WhatsApp', status: 'sent' },
+    ];
+
+    let BOOKINGS = [
+      { ref: 'DP26207565', name: 'Vikram Sethi', trip: 'Bali Private Pool Villa Escape (6N/7D)', paid: 44600, total: 178500, status: 'Token Paid' },
+      { ref: 'DP26198421', name: 'Tanvi Verma', trip: 'Rishikesh & Shivpuri Glamping (3N/4D)', paid: 61422, total: 61422, status: 'Confirmed' },
+    ];
+
+    let SUBSCRIBERS = [
+      { channel: 'WhatsApp', contact: '+91 98112 77889', region: 'Uttarakhand Snow', source: 'Homepage Alert Bar', status: 'Active' },
+      { channel: 'Email', contact: 'priya.kapoor@example.in', region: 'Southeast Asia', source: 'Homepage Alert Bar', status: 'Active' },
+      { channel: 'WhatsApp', contact: '+91 99201 33445', region: 'Middle East', source: 'Dubai Ad Footer', status: 'Active' },
+      { channel: 'Email', contact: 'rajat.mehta@example.in', region: 'All Deals', source: 'Homepage Alert Bar', status: 'Active' },
+    ];
+
+    const inr = n => new Intl.NumberFormat('en-IN', { style: 'currency', currency: 'INR', maximumFractionDigits: 0 }).format(Math.round(n || 0));
+    let activeTab = 'pipeline';
+    let regionFilter = 'All';
+    let searchText = '';
+    let selectedId = null;
+    let pendingLossId = null;
+
+    function toast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg; el.classList.remove('hidden');
+      clearTimeout(window._tt);
+      window._tt = setTimeout(() => el.classList.add('hidden'), 3200);
+    }
+
+    function setTab(t) {
+      activeTab = t;
+      ['pipeline', 'whatsapp', 'bookings', 'subscribers'].forEach(k => document.getElementById('view-' + k).classList.toggle('hidden', k !== t));
+      document.getElementById('pipeline-filters').classList.toggle('hidden', t !== 'pipeline');
+      document.querySelectorAll('.tab-btn').forEach(b => {
+        const on = b.dataset.tab === t;
+        b.style.background = on ? 'var(--brass)' : 'transparent';
+        b.style.color = on ? '#0b1826' : 'rgba(255,255,255,0.82)';
+      });
+      render();
+    }
+    document.querySelectorAll('.tab-btn').forEach(b => b.addEventListener('click', () => setTab(b.dataset.tab)));
+
+    function render() {
+      const pendingSla = LEADS.filter(l => !l.slaAck && !['Confirmed', 'Lost'].includes(l.stage));
+      document.getElementById('sla-banner').classList.toggle('hidden', pendingSla.length === 0);
+      if (pendingSla.length) {
+        const top = pendingSla[0];
+        document.getElementById('sla-text').innerHTML = `${pendingSla.length} lead(s) awaiting call · Latest: <strong>${top.name}</strong> (${top.phone}, ${top.source}) → assigned to <strong>${top.agent}</strong>`;
+        document.getElementById('btn-ack-sla').onclick = () => { top.slaAck = true; top.log.unshift('Callback SLA acknowledged — traveler contacted.'); toast(`Marked ${top.name} as called.`); render(); };
+        document.getElementById('btn-open-sla').onclick = () => openDrawer(top.id);
+      }
+
+      const pipeVal = LEADS.filter(l => l.stage !== 'Lost').reduce((s, l) => s + l.amt, 0);
+      const won = LEADS.filter(l => ['Token Paid', 'Confirmed'].includes(l.stage)).length;
+      const waTotal = LEADS.reduce((s, l) => s + l.msgs.length, 0);
+      document.getElementById('kpi-val').textContent = inr(pipeVal);
+      document.getElementById('kpi-leads').textContent = LEADS.length;
+      document.getElementById('kpi-won').textContent = won;
+      document.getElementById('kpi-wa').textContent = waTotal;
+      document.getElementById('kpi-subs').textContent = SUBSCRIBERS.length;
+
+      document.getElementById('agent-roster').innerHTML = AGENTS.map(a => {
+        const act = LEADS.filter(l => l.agent === a.name && !['Confirmed', 'Lost'].includes(l.stage)).length;
+        const w = LEADS.filter(l => l.agent === a.name && ['Token Paid', 'Confirmed'].includes(l.stage)).length;
+        return `<div class="bg-white rounded-xl border border-[var(--border)] px-4 py-3 flex justify-between items-center gap-2 text-xs">
+          <div class="min-w-0"><div class="font-bold truncate">${a.name}</div><div class="text-[var(--muted)] truncate">${a.desk} · ${a.shift}</div><div class="text-[0.68rem] text-[var(--muted)]">${a.langs}</div></div>
+          <div class="text-right shrink-0"><div class="font-bold">${act} active</div><div style="color:var(--pine);" class="font-semibold">${w} won</div></div>
+        </div>`;
+      }).join('');
+
+      // Region filters
+      const regs = ['All', 'Uttarakhand', 'Domestic India', 'Southeast Asia', 'Middle East'];
+      document.getElementById('region-filter-row').innerHTML = regs.map(r => {
+        const on = r === regionFilter;
+        return `<button type="button" data-r="${r}" class="px-3 py-1 rounded-full border font-semibold cursor-pointer" style="${on ? 'background:var(--navy);color:var(--brass-light);border-color:var(--navy);' : 'background:#fff;border-color:var(--border);'}">${r}</button>`;
+      }).join('');
+      document.querySelectorAll('#region-filter-row button').forEach(b => b.addEventListener('click', () => { regionFilter = b.dataset.r; render(); }));
+
+      // Kanban
+      const filtered = LEADS.filter(l => {
+        if (regionFilter !== 'All' && l.region !== regionFilter) return false;
+        if (searchText) {
+          const hay = `${l.name} ${l.phone} ${l.trip} ${l.source}`.toLowerCase();
+          if (!hay.includes(searchText.toLowerCase())) return false;
+        }
+        return true;
+      });
+      document.getElementById('kanban-board').innerHTML = STAGES.map(st => {
+        const cards = filtered.filter(l => l.stage === st);
+        return `<div class="w-[260px] shrink-0 rounded-xl bg-[#ebedf0] p-2.5 space-y-2">
+          <div class="flex justify-between items-center px-1 text-xs font-bold"><span>${st}</span><span class="bg-white rounded-full px-2 py-0.5 text-[0.7rem] text-[var(--muted)]">${cards.length}</span></div>
+          ${cards.length === 0 ? `<div class="text-[0.72rem] text-[var(--muted)] text-center py-4">No leads</div>` : ''}
+          ${cards.map(l => `
+            <div data-id="${l.id}" class="lead-card bg-white rounded-lg border border-[var(--border)] p-3 space-y-1.5 text-xs cursor-pointer hover:border-[#c68a3e] transition">
+              <div class="flex justify-between items-start gap-2">
+                <strong class="text-[0.86rem]">${l.name}</strong>
+                <span class="font-bold shrink-0" style="color:var(--pine);">${inr(l.amt)}</span>
+              </div>
+              <div class="text-[var(--muted)] leading-snug">${l.trip}</div>
+              <div class="flex flex-wrap gap-1">
+                <span class="px-1.5 py-0.5 rounded text-[0.66rem] font-bold" style="${l.intent === 'Hot' ? 'background:var(--red-bg);color:var(--red);' : 'background:var(--amber-bg);color:var(--amber);'}">${l.intent}</span>
+                <span class="px-1.5 py-0.5 rounded text-[0.66rem] font-semibold bg-[#f3f4f6] text-[#374151]">${l.source}</span>
+                ${l.dup ? `<span class="px-1.5 py-0.5 rounded text-[0.66rem] font-semibold" style="background:var(--amber-bg);color:var(--amber);">${l.dup} merged</span>` : ''}
+              </div>
+              ${l.lossReason ? `<div class="text-[0.7rem] px-2 py-1 rounded" style="background:var(--red-bg);color:var(--red);">Lost: ${l.lossReason}</div>` : ''}
+              <div class="flex justify-between text-[0.7rem] text-[var(--muted)] pt-0.5"><span>${l.agent}</span><span>${l.region}</span></div>
+              <select data-lid="${l.id}" class="stage-sel w-full mt-1 px-2 py-1 rounded border border-[#d1d5db] bg-white text-[0.72rem]" onclick="event.stopPropagation()">
+                ${STAGES.map(opt => `<option value="${opt}" ${opt === l.stage ? 'selected' : ''}>${opt}</option>`).join('')}
+              </select>
+            </div>
+          `).join('')}
+        </div>`;
+      }).join('');
+
+      document.querySelectorAll('.lead-card').forEach(c => c.addEventListener('click', () => openDrawer(c.dataset.id)));
+      document.querySelectorAll('.stage-sel').forEach(sel => sel.addEventListener('change', e => {
+        const lid = e.target.dataset.lid, st = e.target.value;
+        if (st === 'Lost') {
+          pendingLossId = lid;
+          document.getElementById('loss-preset').value = '';
+          document.getElementById('loss-input').value = '';
+          document.getElementById('loss-modal').classList.remove('hidden');
+          render();
+        } else {
+          const lead = LEADS.find(x => x.id === lid);
+          lead.stage = st; lead.lossReason = '';
+          lead.log.unshift(`Stage updated to "${st}"`);
+          toast(`Moved ${lead.name} → ${st}`);
+          render();
+        }
+      }));
+
+      // Drips & WA tables
+      document.getElementById('drip-tbody').innerHTML = DRIPS.map(d => `
+        <tr class="border-t border-[var(--border)]">
+          <td class="px-4 py-2.5"><strong>${d.name}</strong><div class="text-[var(--muted)] text-[0.7rem]">${d.trip}</div></td>
+          <td class="px-4 py-2.5">${d.step}</td>
+          <td class="px-4 py-2.5">${d.channel}</td>
+          <td class="px-4 py-2.5"><span class="px-2 py-0.5 rounded font-semibold" style="${d.status === 'sent' ? 'background:var(--pine-bg);color:var(--pine);' : 'background:var(--amber-bg);color:var(--amber);'}">${d.status}</span></td>
+          <td class="px-4 py-2.5">${d.status === 'scheduled' ? `<button data-did="${d.id}" class="run-drip px-2.5 py-1 rounded text-white font-semibold cursor-pointer" style="background:var(--pine);">Send Now</button>` : '—'}</td>
+        </tr>
+      `).join('');
+      document.querySelectorAll('.run-drip').forEach(b => b.addEventListener('click', () => {
+        const dr = DRIPS.find(x => x.id === b.dataset.did);
+        dr.status = 'sent'; toast(`Follow-up sent to ${dr.name} on WhatsApp.`); render();
+      }));
+
+      const allMsgs = LEADS.flatMap(l => l.msgs.map(m => ({ ...m, phone: l.phone, name: l.name })));
+      document.getElementById('wa-tbody').innerHTML = allMsgs.map(m => `
+        <tr class="border-t border-[var(--border)]">
+          <td class="px-4 py-2.5"><span class="px-2 py-0.5 rounded font-semibold" style="${m.dir === 'OUT' ? 'background:var(--pine-bg);color:var(--pine);' : 'background:#e0f2fe;color:#0369a1;'}">${m.dir === 'OUT' ? 'Outbound' : 'Inbound'}</span></td>
+          <td class="px-4 py-2.5">${m.phone}<div class="text-[var(--muted)] text-[0.7rem]">${m.name}</div></td>
+          <td class="px-4 py-2.5">${m.tpl}</td>
+          <td class="px-4 py-2.5 max-w-md">${m.text}</td>
+          <td class="px-4 py-2.5 text-[var(--muted)]">Delivered</td>
+        </tr>
+      `).join('');
+
+      // Attribution & Bookings
+      const srcMap = {};
+      LEADS.forEach(l => {
+        const k = l.source + '|' + l.campaign;
+        if (!srcMap[k]) srcMap[k] = { source: l.source, campaign: l.campaign, count: 0, val: 0 };
+        srcMap[k].count++; srcMap[k].val += l.amt;
+      });
+      document.getElementById('source-tbody').innerHTML = Object.values(srcMap).map(s => `
+        <tr class="border-t border-[var(--border)]">
+          <td class="px-4 py-2.5 font-semibold">${s.source}</td>
+          <td class="px-4 py-2.5"><code>${s.campaign}</code></td>
+          <td class="px-4 py-2.5">${s.count}</td>
+          <td class="px-4 py-2.5 font-bold">${inr(s.val)}</td>
+        </tr>
+      `).join('');
+
+      document.getElementById('booking-tbody').innerHTML = BOOKINGS.map(b => `
+        <tr class="border-t border-[var(--border)]">
+          <td class="px-4 py-2.5 font-mono font-semibold">${b.ref}</td>
+          <td class="px-4 py-2.5 font-semibold">${b.name}</td>
+          <td class="px-4 py-2.5">${b.trip}</td>
+          <td class="px-4 py-2.5"><strong>${inr(b.paid)}</strong> <span class="text-[var(--muted)]">of ${inr(b.total)}</span></td>
+          <td class="px-4 py-2.5"><span class="px-2 py-0.5 rounded font-semibold" style="background:var(--pine-bg);color:var(--pine);">${b.status}</span></td>
+        </tr>
+      `).join('');
+
+      // Subscribers
+      document.getElementById('subs-tbody').innerHTML = SUBSCRIBERS.map(s => `
+        <tr class="border-t border-[var(--border)]">
+          <td class="px-4 py-2.5 font-semibold">${s.channel}</td>
+          <td class="px-4 py-2.5">${s.contact}</td>
+          <td class="px-4 py-2.5">${s.region}</td>
+          <td class="px-4 py-2.5 text-[var(--muted)]">${s.source}</td>
+          <td class="px-4 py-2.5"><span class="px-2 py-0.5 rounded font-semibold" style="background:var(--pine-bg);color:var(--pine);">${s.status}</span></td>
+        </tr>
+      `).join('');
+    }
+
+    function openDrawer(id) {
+      selectedId = id;
+      const l = LEADS.find(x => x.id === id);
+      if (!l) return;
+      document.getElementById('drawer-body').innerHTML = `
+        <div class="flex justify-between items-start gap-2">
+          <div><h2 class="text-lg font-bold">${l.name}</h2><div class="text-xs text-[var(--muted)]">${l.phone} · ${l.email}</div></div>
+          <button id="d-close" type="button" class="px-2.5 py-1 rounded-lg border border-[var(--border)] text-xs cursor-pointer">Close</button>
+        </div>
+        <div class="flex flex-wrap gap-1.5 text-[0.7rem] font-semibold">
+          <span class="px-2 py-0.5 rounded" style="background:var(--pine-bg);color:var(--pine);">${l.stage}</span>
+          <span class="px-2 py-0.5 rounded bg-[#f3f4f6]">${l.source}</span>
+          <span class="px-2 py-0.5 rounded bg-[#f3f4f6]">${l.region}</span>
+          <span class="px-2 py-0.5 rounded" style="background:var(--amber-bg);color:var(--amber);">${l.intent}</span>
+        </div>
+        <div class="bg-[#f9fafb] border border-[var(--border)] rounded-xl p-3.5 text-xs space-y-1">
+          <div><strong>Trip:</strong> ${l.trip}</div>
+          <div><strong>Guests / Tier:</strong> ${l.pax} · ${l.tier}</div>
+          <div><strong>Quote Value:</strong> ${inr(l.amt)}</div>
+          <div><strong>Assigned Specialist:</strong> ${l.agent}</div>
+          <div><strong>Campaign Tag:</strong> <code>${l.campaign}</code></div>
+        </div>
+        ${!l.slaAck ? `<button id="d-ack" type="button" class="w-full py-2 rounded-lg text-xs font-bold text-white cursor-pointer" style="background:var(--navy);">Mark Called (Acknowledge 5-Min SLA)</button>` : ''}
+        <div class="space-y-2">
+          <div class="text-xs uppercase tracking-wider font-bold text-[var(--muted)]">WhatsApp Thread</div>
+          <div class="space-y-2 max-h-56 overflow-y-auto">
+            ${l.msgs.map(m => `<div class="p-2.5 rounded-lg text-xs" style="${m.dir === 'OUT' ? 'background:var(--pine-bg);' : 'background:#f3f4f6;'}"><div class="text-[0.65rem] font-bold text-[var(--muted)] mb-0.5">${m.dir === 'OUT' ? 'AGENT / AUTO' : 'TRAVELER'} · ${m.tpl}</div>${m.text}</div>`).join('')}
+          </div>
+          <form id="d-reply" class="flex gap-2">
+            <input id="d-reply-in" placeholder="Type WhatsApp reply…" class="flex-1 px-3 py-2 rounded-lg border border-[var(--border)] text-xs" />
+            <button type="submit" class="px-3.5 py-2 rounded-lg text-xs font-bold text-white cursor-pointer" style="background:var(--pine);">Send</button>
+          </form>
+        </div>
+        <div class="space-y-1.5">
+          <div class="text-xs uppercase tracking-wider font-bold text-[var(--muted)]">Activity Timeline</div>
+          ${l.log.map(item => `<div class="text-xs pl-3 border-l-2" style="border-color:var(--brass);">${item}</div>`).join('')}
+        </div>
+      `;
+      document.getElementById('d-close').onclick = closeDrawer;
+      const ack = document.getElementById('d-ack');
+      if (ack) ack.onclick = () => { l.slaAck = true; l.log.unshift('Callback SLA acknowledged from inspector.'); toast('Marked as called!'); openDrawer(l.id); render(); };
+      document.getElementById('d-reply').addEventListener('submit', e => {
+        e.preventDefault();
+        const txt = document.getElementById('d-reply-in').value.trim();
+        if (!txt) return;
+        l.msgs.push({ dir: 'OUT', tpl: 'Agent Reply', text: txt });
+        l.log.unshift(`Sent WhatsApp reply: "${txt.slice(0, 60)}"`);
+        toast('WhatsApp reply sent!');
+        openDrawer(l.id); render();
+      });
+      document.getElementById('drawer-bg').classList.remove('hidden');
+    }
+    function closeDrawer() { document.getElementById('drawer-bg').classList.add('hidden'); selectedId = null; }
+    document.getElementById('drawer-bg').addEventListener('click', e => { if (e.target.id === 'drawer-bg') closeDrawer(); });
+
+    // Search
+    document.getElementById('lead-search').addEventListener('input', e => { searchText = e.target.value; render(); });
+
+    // Loss modal
+    document.getElementById('loss-preset').addEventListener('change', e => { if (e.target.value) document.getElementById('loss-input').value = e.target.value; });
+    document.getElementById('loss-cancel').onclick = () => { pendingLossId = null; document.getElementById('loss-modal').classList.add('hidden'); };
+    document.getElementById('loss-confirm').onclick = () => {
+      const r = document.getElementById('loss-input').value.trim();
+      if (r.length < 3) { toast('Please enter a loss reason.'); return; }
+      const l = LEADS.find(x => x.id === pendingLossId);
+      if (l) { l.stage = 'Lost'; l.lossReason = r; l.log.unshift(`Marked Lost — ${r}`); toast(`${l.name} marked Lost.`); }
+      pendingLossId = null;
+      document.getElementById('loss-modal').classList.add('hidden');
+      render();
+    };
+
+    // New walk-in / call lead
+    document.getElementById('btn-new-lead').onclick = () => document.getElementById('new-modal').classList.remove('hidden');
+    document.getElementById('new-cancel').onclick = () => document.getElementById('new-modal').classList.add('hidden');
+    document.getElementById('new-lead-form').addEventListener('submit', e => {
+      e.preventDefault();
+      const raw = document.getElementById('nl-phone').value.replace(/\D/g, '');
+      if (raw.length < 10) { toast('Enter a valid 10-digit Indian phone number.'); return; }
+      const phone = '+91' + raw.slice(-10);
+      const existing = LEADS.find(x => x.phone === phone);
+      if (existing) {
+        existing.dup += 1;
+        existing.intent = 'Hot';
+        existing.log.unshift('Duplicate enquiry merged automatically (+91 dedup).');
+        toast(`Duplicate merged into ${existing.name}!`);
+      } else {
+        const agent = AGENTS[rr % AGENTS.length].name; rr++;
+        LEADS.unshift({
+          id: 'l' + Date.now(),
+          name: document.getElementById('nl-name').value.trim(),
+          phone, email: '—',
+          region: document.getElementById('nl-region').value,
+          trip: document.getElementById('nl-trip').value.trim(),
+          tier: '4-Star', pax: '2 Adults',
+          amt: Number(document.getElementById('nl-amt').value || 50000),
+          stage: 'New Lead', intent: 'Hot',
+          source: document.getElementById('nl-source').value,
+          campaign: 'manual_entry',
+          agent, dup: 0, slaAck: false, lossReason: '',
+          msgs: [{ dir: 'OUT', tpl: 'Instant Welcome', text: `Welcome! Assigned to ${agent}. Brochure queued on WhatsApp.` }],
+          log: [`Added via ${document.getElementById('nl-source').value} → round-robin assigned to ${agent}`],
+        });
+        toast(`Lead added & assigned to ${agent}!`);
+      }
+      e.target.reset();
+      document.getElementById('new-modal').classList.add('hidden');
+      render();
+    });
+
+    window.addEventListener('keydown', e => {
+      if (e.key === 'Escape') {
+        closeDrawer();
+        document.getElementById('loss-modal').classList.add('hidden');
+        document.getElementById('new-modal').classList.add('hidden');
+      }
+    });
+
+    setTab('pipeline');
+  </script>
+</body>
+</html>

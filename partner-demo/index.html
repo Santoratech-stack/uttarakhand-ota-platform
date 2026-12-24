@@ -11,17 +11,17 @@
   <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
   <style>
     :root {
-      --obsidian: #0b0d10;
-      --obsidian-soft: #13171d;
-      --gold: #c9a45c;
-      --gold-light: #e2c78a;
-      --ivory: #f7f5f0;
-      --stone: #ece7dc;
+      --obsidian: #0f2133;
+      --obsidian-soft: #172e45;
+      --gold: #c68a3e;
+      --gold-light: #e6bf86;
+      --ivory: #faf9f6;
+      --stone: #f0ebe1;
       --card: #ffffff;
-      --ink: #14171c;
-      --muted: #5a6270;
-      --border: #e4dfd4;
-      --emerald: #0e7267;
+      --ink: #13202e;
+      --muted: #526070;
+      --border: #e8e2d8;
+      --emerald: #144a42;
     }
     * { box-sizing: border-box; }
     html { scroll-behavior: smooth; }
@@ -34,12 +34,12 @@
     }
     .font-serif-disp { font-family: 'Cormorant Garamond', Georgia, serif; }
     .strip-scroll::-webkit-scrollbar { height: 4px; }
-    .strip-scroll::-webkit-scrollbar-thumb { background: rgba(201,164,92,0.45); border-radius: 99px; }
+    .strip-scroll::-webkit-scrollbar-thumb { background: rgba(198,138,62,0.45); border-radius: 99px; }
     .hero-bg {
       background:
-        radial-gradient(ellipse at 78% 22%, rgba(201, 164, 92, 0.24), transparent 46%),
-        radial-gradient(ellipse at 20% 80%, rgba(14, 114, 103, 0.18), transparent 48%),
-        linear-gradient(160deg, #0b0d10 0%, #141922 52%, #0e1217 100%);
+        radial-gradient(ellipse at 78% 20%, rgba(198, 138, 62, 0.24), transparent 46%),
+        radial-gradient(ellipse at 18% 82%, rgba(20, 74, 66, 0.36), transparent 50%),
+        linear-gradient(155deg, #0b1826 0%, #0f2133 52%, #133330 100%);
     }
     .card-art {
       position: relative;
@@ -49,12 +49,12 @@
       content: '';
       position: absolute;
       inset: 0;
-      background: linear-gradient(180deg, transparent 35%, rgba(11,13,16,0.68) 100%);
+      background: linear-gradient(180deg, transparent 35%, rgba(15,33,51,0.68) 100%);
       pointer-events: none;
     }
     .gold-btn {
       background: var(--gold);
-      color: #0b0d10;
+      color: #0b1826;
       transition: background 0.18s ease, transform 0.16s ease;
     }
     .gold-btn:hover { background: var(--gold-light); transform: translateY(-1px); }
@@ -63,36 +63,36 @@
       color: #fff;
       transition: background 0.18s ease, transform 0.16s ease;
     }
-    .wa-btn:hover { background: #0a5a51; transform: translateY(-1px); }
+    .wa-btn:hover { background: #0e3832; transform: translateY(-1px); }
     .glass-shell {
-      background: rgba(19, 23, 29, 0.88);
+      background: rgba(15, 33, 51, 0.84);
       backdrop-filter: blur(18px);
-      border: 1px solid rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.16);
     }
     .dark-input {
-      background: rgba(255, 255, 255, 0.08);
-      border: 1px solid rgba(255, 255, 255, 0.18);
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.2);
       color: #fff;
     }
-    .dark-input option { color: #14171c; background: #fff; }
+    .dark-input option { color: #13202e; background: #fff; }
     .dark-input:focus { outline: none; border-color: var(--gold-light); }
   </style>
 </head>
 <body>
   <!-- Clean Luxury Navigation -->
-  <header class="sticky top-0 z-40 border-b border-white/10" style="background: rgba(11,13,16,0.94); backdrop-filter: blur(14px);">
+  <header class="sticky top-0 z-40 border-b border-white/10" style="background: rgba(15,33,51,0.95); backdrop-filter: blur(14px);">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 h-[72px] flex items-center justify-between gap-4">
       <a href="#top" class="flex flex-col leading-none shrink-0">
         <span class="font-serif-disp text-[1.45rem] sm:text-[1.65rem] font-bold tracking-wide" style="color: var(--gold-light);">DoonPeak Journeys</span>
-        <span class="text-[0.6rem] tracking-[0.22em] uppercase text-white/60 hidden sm:block mt-0.5">Dehradun · India · Global Escapes</span>
+        <span class="text-[0.6rem] tracking-[0.22em] uppercase text-white/65 hidden sm:block mt-0.5">Dehradun · India · Global Escapes</span>
       </a>
 
       <nav class="hidden md:flex items-center gap-7 text-[0.86rem] font-medium text-white/80">
-        <a href="#collections" class="hover:text-[#e2c78a] transition">Uttarakhand</a>
-        <a href="#collections" data-jump="Domestic India" class="jump-link hover:text-[#e2c78a] transition">India Holidays</a>
-        <a href="#collections" data-jump="Southeast Asia" class="jump-link hover:text-[#e2c78a] transition">Southeast Asia</a>
-        <a href="#collections" data-jump="Middle East" class="jump-link hover:text-[#e2c78a] transition">Middle East</a>
-        <a href="#reviews" class="hover:text-[#e2c78a] transition">Reviews</a>
+        <a href="#collections" class="hover:text-[#e6bf86] transition">Uttarakhand</a>
+        <a href="#collections" data-jump="Domestic India" class="jump-link hover:text-[#e6bf86] transition">India Holidays</a>
+        <a href="#collections" data-jump="Southeast Asia" class="jump-link hover:text-[#e6bf86] transition">Southeast Asia</a>
+        <a href="#collections" data-jump="Middle East" class="jump-link hover:text-[#e6bf86] transition">Middle East</a>
+        <a href="#reviews" class="hover:text-[#e6bf86] transition">Reviews</a>
       </nav>
 
       <a href="#concierge" class="gold-btn px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold shrink-0 cursor-pointer">
@@ -105,8 +105,8 @@
   <section id="top" class="hero-bg relative text-white overflow-hidden pt-12 pb-14 sm:pt-16 sm:pb-16">
     <!-- Decorative layered mountain silhouette -->
     <svg viewBox="0 0 1440 280" preserveAspectRatio="none" class="absolute inset-x-0 bottom-0 w-full h-44 sm:h-60 opacity-30 pointer-events-none" aria-hidden="true">
-      <path d="M0 280 L0 190 L165 110 L315 168 L510 56 L695 152 L880 34 L1065 135 L1255 78 L1440 162 L1440 280 Z" fill="#c9a45c" opacity="0.26" />
-      <path d="M0 280 L0 218 L210 148 L390 198 L610 105 L815 186 L1010 92 L1235 174 L1440 130 L1440 280 Z" fill="#0b0d10" opacity="0.72" />
+      <path d="M0 280 L0 190 L165 110 L315 168 L510 56 L695 152 L880 34 L1065 135 L1255 78 L1440 162 L1440 280 Z" fill="#c68a3e" opacity="0.26" />
+      <path d="M0 280 L0 218 L210 148 L390 198 L610 105 L815 186 L1010 92 L1235 174 L1440 130 L1440 280 Z" fill="#0f2133" opacity="0.72" />
     </svg>
 
     <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 space-y-6">
@@ -232,9 +232,9 @@
   <section id="collections" class="max-w-7xl mx-auto px-4 sm:px-6 py-14 sm:py-16 space-y-8">
     <div class="flex flex-wrap items-end justify-between gap-4">
       <div class="space-y-1.5">
-        <div class="text-xs uppercase tracking-[0.2em] font-semibold" style="color: #7c6125;">Curated Portfolio · India &amp; Beyond</div>
+        <div class="text-xs uppercase tracking-[0.2em] font-semibold" style="color: #7d521b;">Curated Portfolio · India &amp; Beyond</div>
         <h2 class="font-serif-disp text-3xl sm:text-4xl font-semibold tracking-tight">Signature Journeys</h2>
-        <p class="text-sm text-[#5a6270] max-w-xl">Born in Uttarakhand, trusted nationwide — explore our flagship Himalayan snow collection alongside curated Indian, Southeast Asian, and Middle Eastern escapes.</p>
+        <p class="text-sm text-[#526070] max-w-xl">Born in Uttarakhand, trusted nationwide — explore our flagship Himalayan snow collection alongside curated Indian, Southeast Asian, and Middle Eastern escapes.</p>
       </div>
       <div class="strip-scroll flex items-center gap-2 overflow-x-auto whitespace-nowrap" id="region-pills"></div>
     </div>
@@ -243,22 +243,22 @@
   </section>
 
   <!-- Why Travel With Us -->
-  <section class="border-y border-[#e4dfd4]" style="background: var(--stone);">
+  <section class="border-y border-[#e8e2d8]" style="background: var(--stone);">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 py-14 grid grid-cols-1 md:grid-cols-3 gap-6">
-      <div class="bg-white rounded-2xl border border-[#e4dfd4] p-6 space-y-2">
-        <div class="text-xs uppercase tracking-widest font-bold" style="color: #7c6125;">01 · Local Mountain Command</div>
+      <div class="bg-white rounded-2xl border border-[#e8e2d8] p-6 space-y-2">
+        <div class="text-xs uppercase tracking-widest font-bold" style="color: #7d521b;">01 · Local Mountain Command</div>
         <h3 class="font-serif-disp text-2xl font-semibold">Uttarakhand From the Inside</h3>
-        <p class="text-sm text-[#5a6270]">Our Dehradun ground team dispatches heated mountain stays, certified snow-trek leaders, and winter-chain SUVs with live route advisories.</p>
+        <p class="text-sm text-[#526070]">Our Dehradun ground team dispatches heated mountain stays, certified snow-trek leaders, and winter-chain SUVs with live route advisories.</p>
       </div>
-      <div class="bg-white rounded-2xl border border-[#e4dfd4] p-6 space-y-2">
-        <div class="text-xs uppercase tracking-widest font-bold" style="color: #7c6125;">02 · Pan-India &amp; Global Reach</div>
+      <div class="bg-white rounded-2xl border border-[#e8e2d8] p-6 space-y-2">
+        <div class="text-xs uppercase tracking-widest font-bold" style="color: #7d521b;">02 · Pan-India &amp; Global Reach</div>
         <h3 class="font-serif-disp text-2xl font-semibold">Seamless Flights, Stays &amp; Visas</h3>
-        <p class="text-sm text-[#5a6270]">Whether it’s Rajasthan palaces, Kashmir houseboats, Bali villas, or Dubai desert suites — flights, airport transfers, e-visas, and insurance are bundled in one transparent INR quote.</p>
+        <p class="text-sm text-[#526070]">Whether it’s Rajasthan palaces, Kashmir houseboats, Bali villas, or Dubai desert suites — flights, airport transfers, e-visas, and insurance are bundled in one transparent INR quote.</p>
       </div>
-      <div class="bg-white rounded-2xl border border-[#e4dfd4] p-6 space-y-2">
-        <div class="text-xs uppercase tracking-widest font-bold" style="color: #7c6125;">03 · Instant Concierge</div>
+      <div class="bg-white rounded-2xl border border-[#e8e2d8] p-6 space-y-2">
+        <div class="text-xs uppercase tracking-widest font-bold" style="color: #7d521b;">03 · Instant Concierge</div>
         <h3 class="font-serif-disp text-2xl font-semibold">5-Minute Specialist Response</h3>
-        <p class="text-sm text-[#5a6270]">Message us on WhatsApp or request a callback — receive a tailored PDF itinerary within moments and lock your dates with a flexible 25% booking token.</p>
+        <p class="text-sm text-[#526070]">Message us on WhatsApp or request a callback — receive a tailored PDF itinerary within moments and lock your dates with a flexible 25% booking token.</p>
       </div>
     </div>
   </section>
@@ -266,27 +266,27 @@
   <!-- Verified Guest Reviews -->
   <section id="reviews" class="max-w-7xl mx-auto px-4 sm:px-6 py-14 sm:py-16 space-y-8">
     <div class="space-y-1.5">
-      <div class="text-xs uppercase tracking-[0.2em] font-semibold" style="color: #7c6125;">Guest Stories</div>
+      <div class="text-xs uppercase tracking-[0.2em] font-semibold" style="color: #7d521b;">Guest Stories</div>
       <h2 class="font-serif-disp text-3xl sm:text-4xl font-semibold">Loved by Families &amp; Explorers Across India</h2>
     </div>
     <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
-      <div class="bg-white rounded-2xl border border-[#e4dfd4] p-6 flex flex-col gap-3">
-        <div class="flex justify-between text-xs"><span class="font-bold" style="color: #7c6125;">★ 5.0</span><span class="font-semibold" style="color: var(--emerald);">✓ Verified Trip</span></div>
+      <div class="bg-white rounded-2xl border border-[#e8e2d8] p-6 flex flex-col gap-3">
+        <div class="flex justify-between text-xs"><span class="font-bold" style="color: #7d521b;">★ 5.0</span><span class="font-semibold" style="color: var(--emerald);">✓ Verified Trip</span></div>
         <strong class="text-base">Zero stress from Dehradun to Auli</strong>
         <p class="text-sm text-[#4a5260] flex-1">“Heated chalet facing Nanda Devi, experienced mountain driver, and our Gondola slot was shifted seamlessly when fog rolled in.”</p>
-        <div class="text-xs text-[#5a6270] pt-3 border-t border-[#e4dfd4]"><strong>Siddharth &amp; Nisha Malhotra</strong> · Gurugram</div>
+        <div class="text-xs text-[#526070] pt-3 border-t border-[#e8e2d8]"><strong>Siddharth &amp; Nisha Malhotra</strong> · Gurugram</div>
       </div>
-      <div class="bg-white rounded-2xl border border-[#e4dfd4] p-6 flex flex-col gap-3">
-        <div class="flex justify-between text-xs"><span class="font-bold" style="color: #7c6125;">★ 4.9</span><span class="font-semibold" style="color: var(--emerald);">✓ Verified Trip</span></div>
+      <div class="bg-white rounded-2xl border border-[#e8e2d8] p-6 flex flex-col gap-3">
+        <div class="flex justify-between text-xs"><span class="font-bold" style="color: #7d521b;">★ 4.9</span><span class="font-semibold" style="color: var(--emerald);">✓ Verified Trip</span></div>
         <strong class="text-base">Effortless Bali honeymoon with private villas</strong>
         <p class="text-sm text-[#4a5260] flex-1">“From flights ex-Delhi to Ubud jungle pool villa and private airport transfers, every voucher arrived neatly on WhatsApp.”</p>
-        <div class="text-xs text-[#5a6270] pt-3 border-t border-[#e4dfd4]"><strong>Ananya &amp; Rohan Deshmukh</strong> · Mumbai</div>
+        <div class="text-xs text-[#526070] pt-3 border-t border-[#e8e2d8]"><strong>Ananya &amp; Rohan Deshmukh</strong> · Mumbai</div>
       </div>
-      <div class="bg-white rounded-2xl border border-[#e4dfd4] p-6 flex flex-col gap-3">
-        <div class="flex justify-between text-xs"><span class="font-bold" style="color: #7c6125;">★ 5.0</span><span class="font-semibold" style="color: var(--emerald);">✓ Verified Trip</span></div>
+      <div class="bg-white rounded-2xl border border-[#e8e2d8] p-6 flex flex-col gap-3">
+        <div class="flex justify-between text-xs"><span class="font-bold" style="color: #7d521b;">★ 5.0</span><span class="font-semibold" style="color: var(--emerald);">✓ Verified Trip</span></div>
         <strong class="text-base">Dubai family trip handled end-to-end</strong>
         <p class="text-sm text-[#4a5260] flex-1">“Visas, Burj Khalifa tickets, desert safari, and Marina stay all priced cleanly in INR with GST invoice. Zero hidden surprises.”</p>
-        <div class="text-xs text-[#5a6270] pt-3 border-t border-[#e4dfd4]"><strong>Dr. Vikramaditya Rao</strong> · Bengaluru</div>
+        <div class="text-xs text-[#526070] pt-3 border-t border-[#e8e2d8]"><strong>Dr. Vikramaditya Rao</strong> · Bengaluru</div>
       </div>
     </div>
   </section>
@@ -308,16 +308,16 @@
       <form id="cb-form" class="bg-white text-[#14171c] rounded-2xl p-6 sm:p-7 space-y-4 shadow-2xl">
         <h3 class="font-serif-disp text-2xl font-semibold">Request Instant WhatsApp Quote</h3>
         <div>
-          <label class="block text-xs uppercase tracking-wider font-semibold text-[#5a6270] mb-1">Full Name</label>
-          <input id="cb-name" required placeholder="e.g. Rohan Verma" class="w-full px-3.5 py-2.5 rounded-lg border border-[#e4dfd4] text-sm" />
+          <label class="block text-xs uppercase tracking-wider font-semibold text-[#526070] mb-1">Full Name</label>
+          <input id="cb-name" required placeholder="e.g. Rohan Verma" class="w-full px-3.5 py-2.5 rounded-lg border border-[#e8e2d8] text-sm" />
         </div>
         <div>
-          <label class="block text-xs uppercase tracking-wider font-semibold text-[#5a6270] mb-1">WhatsApp Mobile (+91)</label>
-          <input id="cb-phone" required placeholder="98112 23344" class="w-full px-3.5 py-2.5 rounded-lg border border-[#e4dfd4] text-sm" />
+          <label class="block text-xs uppercase tracking-wider font-semibold text-[#526070] mb-1">WhatsApp Mobile (+91)</label>
+          <input id="cb-phone" required placeholder="98112 23344" class="w-full px-3.5 py-2.5 rounded-lg border border-[#e8e2d8] text-sm" />
         </div>
         <div>
-          <label class="block text-xs uppercase tracking-wider font-semibold text-[#5a6270] mb-1">Where Would You Like to Go?</label>
-          <select id="cb-dest" class="w-full px-3.5 py-2.5 rounded-lg border border-[#e4dfd4] text-sm bg-white">
+          <label class="block text-xs uppercase tracking-wider font-semibold text-[#526070] mb-1">Where Would You Like to Go?</label>
+          <select id="cb-dest" class="w-full px-3.5 py-2.5 rounded-lg border border-[#e8e2d8] text-sm bg-white">
             <option>Auli &amp; Joshimath Ski Escape (Uttarakhand)</option>
             <option>Chopta-Tungnath Snow Expedition (Uttarakhand)</option>
             <option>Mussoorie &amp; Dhanaulti Royale (Uttarakhand)</option>
@@ -329,14 +329,14 @@
             <option>Custom Multi-City Itinerary</option>
           </select>
         </div>
-        <div id="cb-msg" class="hidden rounded-lg p-3 text-xs bg-[#e6f4f1] text-[#0e7267] border border-[#0e7267]/25"></div>
+        <div id="cb-msg" class="hidden rounded-lg p-3 text-xs bg-[#e6f4f1] text-[#144a42] border border-[#144a42]/25"></div>
         <button type="submit" class="gold-btn w-full py-3 rounded-lg text-sm font-bold cursor-pointer">Send Itinerary on WhatsApp &amp; Call Me</button>
       </form>
     </div>
   </section>
 
   <!-- Clean Footer -->
-  <footer class="bg-[#07090b] text-white/70 border-t border-white/10">
+  <footer class="bg-[#091521] text-white/70 border-t border-white/10">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 py-12 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 text-sm">
       <div class="space-y-2.5">
         <div class="font-serif-disp text-2xl font-bold" style="color: var(--gold-light);">DoonPeak Journeys</div>
@@ -374,39 +374,39 @@
     <div class="w-full max-w-2xl max-h-[92vh] overflow-y-auto bg-white text-[#14171c] rounded-2xl p-6 space-y-4 shadow-2xl">
       <div class="flex items-start justify-between gap-3">
         <div>
-          <div id="m-meta" class="text-xs uppercase tracking-widest font-bold" style="color: #7c6125;"></div>
+          <div id="m-meta" class="text-xs uppercase tracking-widest font-bold" style="color: #7d521b;"></div>
           <h3 id="m-title" class="font-serif-disp text-3xl font-semibold leading-tight"></h3>
-          <p id="m-sub" class="text-xs text-[#5a6270] mt-1"></p>
+          <p id="m-sub" class="text-xs text-[#526070] mt-1"></p>
         </div>
-        <button id="m-close" type="button" class="px-3 py-1.5 rounded-lg border border-[#e4dfd4] text-xs font-semibold cursor-pointer">Close</button>
+        <button id="m-close" type="button" class="px-3 py-1.5 rounded-lg border border-[#e8e2d8] text-xs font-semibold cursor-pointer">Close</button>
       </div>
 
-      <div class="bg-[#f7f5f0] border border-[#e4dfd4] rounded-xl p-4 space-y-3 text-xs">
+      <div class="bg-[#faf9f6] border border-[#e8e2d8] rounded-xl p-4 space-y-3 text-xs">
         <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
-          <div><label class="block text-[#5a6270] font-semibold mb-1">Travel Date</label><input id="c-date" type="date" value="2027-01-18" class="w-full px-2.5 py-2 rounded-lg border border-[#e4dfd4] bg-white" /></div>
-          <div><label class="block text-[#5a6270] font-semibold mb-1">Adults (12+)</label><select id="c-adults" class="w-full px-2.5 py-2 rounded-lg border border-[#e4dfd4] bg-white"><option>1</option><option selected>2</option><option>3</option><option>4</option><option>6</option></select></div>
-          <div><label class="block text-[#5a6270] font-semibold mb-1">Children (5–11)</label><select id="c-children" class="w-full px-2.5 py-2 rounded-lg border border-[#e4dfd4] bg-white"><option selected>0</option><option>1</option><option>2</option><option>3</option></select></div>
+          <div><label class="block text-[#526070] font-semibold mb-1">Travel Date</label><input id="c-date" type="date" value="2027-01-18" class="w-full px-2.5 py-2 rounded-lg border border-[#e8e2d8] bg-white" /></div>
+          <div><label class="block text-[#526070] font-semibold mb-1">Adults (12+)</label><select id="c-adults" class="w-full px-2.5 py-2 rounded-lg border border-[#e8e2d8] bg-white"><option>1</option><option selected>2</option><option>3</option><option>4</option><option>6</option></select></div>
+          <div><label class="block text-[#526070] font-semibold mb-1">Children (5–11)</label><select id="c-children" class="w-full px-2.5 py-2 rounded-lg border border-[#e8e2d8] bg-white"><option selected>0</option><option>1</option><option>2</option><option>3</option></select></div>
         </div>
         <div id="c-tiers" class="grid grid-cols-3 gap-2"></div>
         <div>
-          <label class="block text-[#5a6270] font-semibold mb-1">Private Transfer Add-on</label>
-          <select id="c-cab" class="w-full px-2.5 py-2 rounded-lg border border-[#e4dfd4] bg-white">
+          <label class="block text-[#526070] font-semibold mb-1">Private Transfer Add-on</label>
+          <select id="c-cab" class="w-full px-2.5 py-2 rounded-lg border border-[#e8e2d8] bg-white">
             <option value="0">Self-arranged / Included</option>
             <option value="4500">+₹4,500 · Airport / Station Private Sedan</option>
             <option value="9800" selected>+₹9,800 · Private Innova Crysta (Full Circuit)</option>
             <option value="18500">+₹18,500 · Delhi NCR Door-to-Door SUV</option>
           </select>
         </div>
-        <div id="c-breakdown" class="border-t border-[#e4dfd4] pt-3 space-y-1"></div>
+        <div id="c-breakdown" class="border-t border-[#e8e2d8] pt-3 space-y-1"></div>
       </div>
 
-      <div id="m-itin" class="space-y-1.5 text-xs text-[#4a5260] border-t border-[#e4dfd4] pt-3"></div>
+      <div id="m-itin" class="space-y-1.5 text-xs text-[#4a5260] border-t border-[#e8e2d8] pt-3"></div>
 
       <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-2">
         <button id="m-wa-btn" type="button" class="wa-btn py-3 rounded-lg text-sm font-bold cursor-pointer">Get Quote on WhatsApp</button>
         <button id="m-book-btn" type="button" class="gold-btn py-3 rounded-lg text-sm font-bold cursor-pointer">Reserve With 25% Token</button>
       </div>
-      <div id="m-note" class="hidden rounded-lg p-3 text-xs bg-[#e6f4f1] text-[#0e7267] border border-[#0e7267]/25"></div>
+      <div id="m-note" class="hidden rounded-lg p-3 text-xs bg-[#e6f4f1] text-[#144a42] border border-[#144a42]/25"></div>
     </div>
   </div>
 
@@ -418,7 +418,7 @@
       { id: 'uk-mussoorie', region: 'Uttarakhand', place: 'Mussoorie · Dhanaulti', nd: '3N / 4D', badge: 'Winterline Views', grad: 'linear-gradient(135deg,#283618 0%,#606c38 55%,#bc6c25 100%)', title: 'Mussoorie & Dhanaulti Cloud Forest Royale', sub: 'Heritage colonial fireplace estates, Landour bakehouse walk & Surkanda Devi ropeway.', t3: 14999, t4: 22999, lux: 39999, rating: 4.8, intl: false, days: ['Dehradun → Mussoorie Heritage Suite', 'Landour Heritage Walk & Lal Tibba', 'Dhanaulti Eco Park & Surkanda Ropeway', 'Kempty Brunch & Dehradun Drop'] },
       { id: 'uk-munsiyari', region: 'Uttarakhand', place: 'Munsiyari · Kumaon', nd: '5N / 6D', badge: 'Panchachuli Peaks', grad: 'linear-gradient(135deg,#3d2645 0%,#832161 52%,#e09f3e 100%)', title: 'Munsiyari & Panchachuli Snow Expedition', sub: 'Glass-front alpine retreats facing all five fiery sunrise spires in Upper Kumaon.', t3: 23999, t4: 33499, lux: 49999, rating: 5.0, intl: false, days: ['Kathgodam → Binsar Sanctuary', 'Birthi Falls → Munsiyari Glass Lodge', 'Khaliya Top Guided Snow Ridge', 'Bhotia Heritage Village Walk', 'Chaukori Tea Estate Stay', 'Return to Kathgodam'] },
       { id: 'uk-nainital', region: 'Uttarakhand', place: 'Nainital · Bhimtal', nd: '3N / 4D', badge: 'Lakefront Heritage', grad: 'linear-gradient(135deg,#0f4c5c 0%,#1f6f78 58%,#f4d35e 100%)', title: 'Nainital & Bhimtal Lake Palace Escape', sub: 'British-era lakeside manors, twilight boating & Snow View Himalayan panorama.', t3: 13999, t4: 20999, lux: 34999, rating: 4.8, intl: false, days: ['Kathgodam → Nainital Lakefront', 'Snow View Ropeway & Naini Boating', 'Bhimtal, Sattal & Naukuchiatal Lakes', 'Kathgodam Departure'] },
-      { id: 'uk-rishikesh', region: 'Uttarakhand', place: 'Rishikesh · Shivpuri', nd: '3N / 4D', badge: 'River & Wellness', grad: 'linear-gradient(135deg,#0e7267 0%,#2a9d8f 55%,#e9c46a 100%)', title: 'Rishikesh & Shivpuri Luxury Ganga Glamping', sub: 'Riverside canvas pavilions, Grade III+ rafting & reserved twilight Ganga Aarti.', t3: 11999, t4: 17999, lux: 36999, rating: 4.9, intl: false, days: ['Dehradun → Shivpuri River Pavilion', '16 km White-Water Rafting & Aarti', 'Sunrise Yoga & Vashistha Gufa', 'Brunch & Airport Transfer'] },
+      { id: 'uk-rishikesh', region: 'Uttarakhand', place: 'Rishikesh · Shivpuri', nd: '3N / 4D', badge: 'River & Wellness', grad: 'linear-gradient(135deg,#144a42 0%,#2a9d8f 55%,#e9c46a 100%)', title: 'Rishikesh & Shivpuri Luxury Ganga Glamping', sub: 'Riverside canvas pavilions, Grade III+ rafting & reserved twilight Ganga Aarti.', t3: 11999, t4: 17999, lux: 36999, rating: 4.9, intl: false, days: ['Dehradun → Shivpuri River Pavilion', '16 km White-Water Rafting & Aarti', 'Sunrise Yoga & Vashistha Gufa', 'Brunch & Airport Transfer'] },
 
       // Domestic India
       { id: 'in-kashmir', region: 'Domestic India', place: 'Srinagar · Gulmarg', nd: '5N / 6D', badge: 'India Bestseller', grad: 'linear-gradient(135deg,#1b4332 0%,#40916c 52%,#d8f3dc 100%)', title: 'Kashmir Winter Wonderland & Gulmarg', sub: 'Luxury cedar houseboats on Dal Lake, Phase-2 Gondola & snow-draped Pahalgam valleys.', t3: 24999, t4: 34999, lux: 54999, rating: 4.9, intl: false, days: ['Srinagar Dal Lake Houseboat', 'Gulmarg Gondola & Snow Meadows', 'Gulmarg Alpine Resort Stay', 'Pahalgam Betaab & Aru Valley', 'Mughal Gardens & Shikara Sunset', 'Srinagar Departure'] },
@@ -431,9 +431,9 @@
       { id: 'sea-vietnam', region: 'Southeast Asia', place: 'Hanoi · Ha Long · Da Nang', nd: '6N / 7D', badge: 'e-Visa Assisted', grad: 'linear-gradient(135deg,#22333b 0%,#5e503f 55%,#c6ac8f 100%)', title: 'Vietnam Heritage Bays & Lantern Coast', sub: 'Overnight luxury Ha Long Bay cruise, Golden Hand Bridge & Hoi An lantern evenings.', t3: 38999, t4: 51999, lux: 78999, rating: 4.9, intl: true, days: ['Arrive Hanoi Old Quarter', 'Ha Long Bay Luxury Overnight Cruise', 'Fly to Da Nang Coastal Stay', 'Ba Na Hills & Golden Hand Bridge', 'Hoi An Lantern Ancient Town', 'Marble Mountains & Café Trail', 'Da Nang Departure'] },
 
       // Middle East
-      { id: 'me-dubai', region: 'Middle East', place: 'Dubai · Abu Dhabi', nd: '5N / 6D', badge: 'Visa & Transfers', grad: 'linear-gradient(135deg,#1d1d2c 0%,#7b5028 52%,#e2c78a 100%)', title: 'Dubai Marina & Abu Dhabi Luxury Getaway', sub: 'Burj Khalifa At The Top, private red-dune desert safari, Marina yacht & Grand Mosque.', t3: 46999, t4: 64999, lux: 109999, rating: 4.9, intl: true, days: ['Arrive Dubai → Marina Yacht Evening', 'City Tour, Burj Khalifa & Fountain Show', 'Private Red-Dune Desert Safari & BBQ', 'Abu Dhabi Grand Mosque & Qasr Al Watan', 'Museum of the Future & Leisure', 'Dubai Airport Transfer'] },
+      { id: 'me-dubai', region: 'Middle East', place: 'Dubai · Abu Dhabi', nd: '5N / 6D', badge: 'Visa & Transfers', grad: 'linear-gradient(135deg,#1d1d2c 0%,#7b5028 52%,#e6bf86 100%)', title: 'Dubai Marina & Abu Dhabi Luxury Getaway', sub: 'Burj Khalifa At The Top, private red-dune desert safari, Marina yacht & Grand Mosque.', t3: 46999, t4: 64999, lux: 109999, rating: 4.9, intl: true, days: ['Arrive Dubai → Marina Yacht Evening', 'City Tour, Burj Khalifa & Fountain Show', 'Private Red-Dune Desert Safari & BBQ', 'Abu Dhabi Grand Mosque & Qasr Al Watan', 'Museum of the Future & Leisure', 'Dubai Airport Transfer'] },
       { id: 'me-oman', region: 'Middle East', place: 'Muscat · Jabal Akhdar', nd: '4N / 5D', badge: 'Short-Haul Luxury', grad: 'linear-gradient(135deg,#3a2d28 0%,#8f6a4a 52%,#d6b992 100%)', title: 'Oman Fjords, Desert Camps & Muscat Coast', sub: 'Turquoise Wadi Shab canyons, clifftop rose-mountain resorts & golden Wahiba Sands.', t3: 49999, t4: 68999, lux: 112999, rating: 5.0, intl: true, days: ['Arrive Muscat Grand Mosque & Souq', 'Wadi Shab & Bimmah Sinkhole', 'Wahiba Sands Luxury Stargazing Camp', 'Jabal Akhdar Canyon Resort', 'Muscat Departure'] },
-      { id: 'me-doha', region: 'Middle East', place: 'Doha · Qatar', nd: '3N / 4D', badge: 'Weekend Escape', grad: 'linear-gradient(135deg,#2d142c 0%,#6c223c 55%,#c9a45c 100%)', title: 'Doha Architectural & Inland Sea Escape', sub: 'Souq Waqif heritage alleys, Museum of Islamic Art, desert dunes & Corniche luxury.', t3: 34999, t4: 48999, lux: 79999, rating: 4.8, intl: true, days: ['Arrive Doha Pearl Harbourfront', 'National Museum & Souq Waqif', 'Inland Sea Khor Al Adaid Dune Drive', 'Departure Transfer'] },
+      { id: 'me-doha', region: 'Middle East', place: 'Doha · Qatar', nd: '3N / 4D', badge: 'Weekend Escape', grad: 'linear-gradient(135deg,#2d142c 0%,#6c223c 55%,#c68a3e 100%)', title: 'Doha Architectural & Inland Sea Escape', sub: 'Souq Waqif heritage alleys, Museum of Islamic Art, desert dunes & Corniche luxury.', t3: 34999, t4: 48999, lux: 79999, rating: 4.8, intl: true, days: ['Arrive Doha Pearl Harbourfront', 'National Museum & Souq Waqif', 'Inland Sea Khor Al Adaid Dune Drive', 'Departure Transfer'] },
     ];
 
     const REGIONS = ['All', 'Uttarakhand', 'Domestic India', 'Southeast Asia', 'Middle East'];
@@ -449,8 +449,8 @@
       activeSearch = t;
       document.querySelectorAll('.search-tab').forEach(b => {
         const on = b.dataset.search === t;
-        b.style.background = on ? '#c9a45c' : 'transparent';
-        b.style.color = on ? '#0b0d10' : 'rgba(255,255,255,0.75)';
+        b.style.background = on ? '#c68a3e' : 'transparent';
+        b.style.color = on ? '#0f2133' : 'rgba(255,255,255,0.75)';
       });
       ['packages', 'flights', 'hotels', 'cabs'].forEach(k => document.getElementById('form-' + k).classList.toggle('hidden', k !== t));
       document.getElementById('results-box').classList.add('hidden');
@@ -458,7 +458,7 @@
     document.querySelectorAll('.search-tab').forEach(b => b.addEventListener('click', () => setSearchTab(b.dataset.search)));
 
     function togglePair(on, off) {
-      on.style.background = 'rgba(201,164,92,0.18)'; on.style.borderColor = '#e2c78a'; on.style.color = '#e2c78a';
+      on.style.background = 'rgba(201,164,92,0.18)'; on.style.borderColor = '#e6bf86'; on.style.color = '#e6bf86';
       off.style.background = 'transparent'; off.style.borderColor = 'rgba(255,255,255,0.25)'; off.style.color = 'rgba(255,255,255,0.75)';
     }
     document.getElementById('flt-ow').onclick = () => { fltTrip = 'one-way'; const r = document.getElementById('flt-ret'); r.disabled = true; r.classList.add('opacity-45'); togglePair(document.getElementById('flt-ow'), document.getElementById('flt-rt')); };
@@ -505,14 +505,14 @@
         ];
       }
       box.innerHTML = `<div class="flex justify-between items-center"><strong class="text-sm">Available Options (Incl. Taxes)</strong><button type="button" onclick="document.getElementById('results-box').classList.add('hidden')" class="text-xs underline cursor-pointer">Close</button></div>` +
-        rows.map(r => `<div class="flex flex-wrap items-center justify-between gap-2 p-3 rounded-lg border border-[#e4dfd4] bg-[#f7f5f0] text-xs"><div><div class="font-bold">${r.t}</div><div class="text-[#5a6270]">${r.s}</div></div><div class="flex items-center gap-3"><span class="font-bold text-sm">${inr(r.p)}</span><a href="#concierge" class="wa-btn px-3 py-1.5 rounded-md font-semibold">Get Quote</a></div></div>`).join('');
+        rows.map(r => `<div class="flex flex-wrap items-center justify-between gap-2 p-3 rounded-lg border border-[#e8e2d8] bg-[#faf9f6] text-xs"><div><div class="font-bold">${r.t}</div><div class="text-[#526070]">${r.s}</div></div><div class="flex items-center gap-3"><span class="font-bold text-sm">${inr(r.p)}</span><a href="#concierge" class="wa-btn px-3 py-1.5 rounded-md font-semibold">Get Quote</a></div></div>`).join('');
       box.classList.remove('hidden');
     }));
 
     function renderPills() {
       document.getElementById('region-pills').innerHTML = REGIONS.map(r => {
         const on = r === activeRegion;
-        return `<button type="button" data-reg="${r}" class="px-4 py-1.5 rounded-full text-xs font-semibold border cursor-pointer transition" style="${on ? 'background:#0b0d10;color:#e2c78a;border-color:#0b0d10;' : 'background:#fff;color:#14171c;border-color:#e4dfd4;'}">${r}</button>`;
+        return `<button type="button" data-reg="${r}" class="px-4 py-1.5 rounded-full text-xs font-semibold border cursor-pointer transition" style="${on ? 'background:#0f2133;color:#e6bf86;border-color:#0f2133;' : 'background:#fff;color:#14171c;border-color:#e8e2d8;'}">${r}</button>`;
       }).join('');
       document.querySelectorAll('#region-pills button').forEach(b => b.addEventListener('click', () => { activeRegion = b.dataset.reg; renderPills(); renderGrid(); }));
     }
@@ -522,27 +522,27 @@
     function renderGrid() {
       const items = activeRegion === 'All' ? PACKAGES : PACKAGES.filter(p => p.region === activeRegion);
       document.getElementById('pkg-grid').innerHTML = items.map(p => `
-        <article class="bg-white rounded-2xl border border-[#e4dfd4] overflow-hidden flex flex-col hover:shadow-xl transition">
+        <article class="bg-white rounded-2xl border border-[#e8e2d8] overflow-hidden flex flex-col hover:shadow-xl transition">
           <div class="card-art h-44 flex flex-col justify-between p-4 text-white" style="background: ${p.grad};">
             <svg viewBox="0 0 320 90" preserveAspectRatio="none" class="absolute inset-x-0 bottom-0 w-full h-24 opacity-25 pointer-events-none" aria-hidden="true">
               <path d="M0 90 L0 60 L75 24 L155 58 L240 16 L320 52 L320 90 Z" fill="#ffffff" />
             </svg>
             <div class="relative z-10 flex justify-between items-center text-[0.7rem] font-semibold">
               <span class="px-2.5 py-1 rounded-md bg-black/50 backdrop-blur">${p.nd}</span>
-              <span class="px-2.5 py-1 rounded-md bg-white/90 text-[#0b0d10]">${p.badge}</span>
+              <span class="px-2.5 py-1 rounded-md bg-white/90 text-[#0f2133]">${p.badge}</span>
             </div>
             <div class="relative z-10 text-xs uppercase tracking-[0.14em] font-semibold text-white/90">${p.region} · ${p.place}</div>
           </div>
           <div class="p-5 flex-1 flex flex-col gap-2">
-            <div class="flex justify-between text-xs font-semibold" style="color: #7c6125;"><span>★ ${p.rating.toFixed(1)} Verified</span><span>${p.intl ? 'Intl Concierge' : 'India Specialist'}</span></div>
+            <div class="flex justify-between text-xs font-semibold" style="color: #7d521b;"><span>★ ${p.rating.toFixed(1)} Verified</span><span>${p.intl ? 'Intl Concierge' : 'India Specialist'}</span></div>
             <h3 class="font-serif-disp text-[1.45rem] font-semibold leading-tight">${p.title}</h3>
-            <p class="text-xs sm:text-[0.86rem] text-[#5a6270] flex-1">${p.sub}</p>
-            <div class="pt-4 mt-1 border-t border-[#e4dfd4] flex items-end justify-between gap-3">
+            <p class="text-xs sm:text-[0.86rem] text-[#526070] flex-1">${p.sub}</p>
+            <div class="pt-4 mt-1 border-t border-[#e8e2d8] flex items-end justify-between gap-3">
               <div>
-                <div class="text-[0.7rem] text-[#5a6270]">Starting from</div>
-                <div class="text-lg font-bold text-[#0b0d10]">${inr(p.t3)}<span class="text-xs font-normal text-[#5a6270]"> / adult</span></div>
+                <div class="text-[0.7rem] text-[#526070]">Starting from</div>
+                <div class="text-lg font-bold text-[#0f2133]">${inr(p.t3)}<span class="text-xs font-normal text-[#526070]"> / adult</span></div>
               </div>
-              <button type="button" data-id="${p.id}" class="open-pkg px-4 py-2 rounded-lg text-xs font-bold cursor-pointer bg-[#0b0d10] text-[#e2c78a] hover:bg-[#1b212c]">
+              <button type="button" data-id="${p.id}" class="open-pkg px-4 py-2 rounded-lg text-xs font-bold cursor-pointer bg-[#0f2133] text-[#e6bf86] hover:bg-[#1b212c]">
                 Customize
               </button>
             </div>
@@ -568,7 +568,7 @@
       if (!activePkg) return;
       document.getElementById('c-tiers').innerHTML = [['3-Star', activePkg.t3], ['4-Star', activePkg.t4], ['Luxury', activePkg.lux]].map(([t, p]) => {
         const on = t === activeTier;
-        return `<button type="button" data-t="${t}" class="tier-btn py-2 px-1 rounded-lg border cursor-pointer text-center" style="${on ? 'background:#0b0d10;color:#e2c78a;border-color:#0b0d10;font-weight:700;' : 'background:#fff;border-color:#e4dfd4;'}"><div>${t}</div><div class="opacity-80">${inr(p)}</div></button>`;
+        return `<button type="button" data-t="${t}" class="tier-btn py-2 px-1 rounded-lg border cursor-pointer text-center" style="${on ? 'background:#0f2133;color:#e6bf86;border-color:#0f2133;font-weight:700;' : 'background:#fff;border-color:#e8e2d8;'}"><div>${t}</div><div class="opacity-80">${inr(p)}</div></button>`;
       }).join('');
       document.querySelectorAll('.tier-btn').forEach(b => b.addEventListener('click', () => { activeTier = b.dataset.t; renderCalc(); }));
       const adults = Number(document.getElementById('c-adults').value), children = Number(document.getElementById('c-children').value), cab = Number(document.getElementById('c-cab').value);
@@ -581,8 +581,8 @@
       document.getElementById('c-breakdown').innerHTML = `
         <div class="flex justify-between"><span>Package (${adults}A${children ? ` + ${children}C` : ''}, ${activeTier})</span><strong>${inr(base)}</strong></div>
         ${cab ? `<div class="flex justify-between"><span>Private Transfers</span><strong>${inr(cab)}</strong></div>` : ''}
-        <div class="flex justify-between text-[#5a6270]"><span>GST (5% · CGST 2.5% + SGST 2.5%)</span><span>${inr(gst)}</span></div>
-        <div class="flex justify-between text-sm font-bold pt-2 border-t border-[#e4dfd4]"><span>Estimated Total (INR)</span><span>${inr(tot)}</span></div>
+        <div class="flex justify-between text-[#526070]"><span>GST (5% · CGST 2.5% + SGST 2.5%)</span><span>${inr(gst)}</span></div>
+        <div class="flex justify-between text-sm font-bold pt-2 border-t border-[#e8e2d8]"><span>Estimated Total (INR)</span><span>${inr(tot)}</span></div>
         <div class="font-semibold" style="color: var(--emerald);">Lock dates with 25% token: ${inr(token)}${activePkg.intl ? ' · TCS applicable per RBI rules' : ''}</div>
       `;
     }

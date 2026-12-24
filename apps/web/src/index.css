@@ -1,25 +1,25 @@
 :root {
-  --obsidian: #0b0d10;
-  --obsidian-soft: #13171d;
-  --obsidian-elevated: #1a2029;
-  --gold: #c9a45c;
-  --gold-light: #e2c78a;
-  --gold-dim: rgba(201, 164, 92, 0.16);
-  --ivory: #f7f5f0;
+  --obsidian: #0f2133;
+  --obsidian-soft: #172e45;
+  --obsidian-elevated: #1f3b57;
+  --gold: #c68a3e;
+  --gold-light: #e6bf86;
+  --gold-dim: rgba(198, 138, 62, 0.16);
+  --ivory: #faf9f6;
   --alabaster: #ffffff;
-  --stone: #ebe6dc;
-  --ink: #14171c;
-  --ink-muted: #5a6270;
-  --ink-light: #d7dbe2;
-  --border-light: #e4dfd4;
-  --border-dark: rgba(255, 255, 255, 0.12);
-  --emerald: #0f766e;
-  --emerald-soft: #e6f4f1;
+  --stone: #f0ebe1;
+  --ink: #13202e;
+  --ink-muted: #526070;
+  --ink-light: #d7dfe8;
+  --border-light: #e8e2d8;
+  --border-dark: rgba(255, 255, 255, 0.14);
+  --emerald: #144a42;
+  --emerald-soft: #e6f2ef;
   --danger: #b42318;
   --font-serif: 'Cormorant Garamond', Georgia, serif;
   --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
-  --shadow-sm: 0 2px 10px rgba(11, 13, 16, 0.06);
-  --shadow-lg: 0 24px 60px rgba(11, 13, 16, 0.14);
+  --shadow-sm: 0 3px 14px rgba(15, 33, 51, 0.06);
+  --shadow-lg: 0 24px 60px rgba(15, 33, 51, 0.15);
   --radius: 14px;
   --radius-sm: 8px;
 }
@@ -77,7 +77,7 @@ textarea {
   position: sticky;
   top: 0;
   z-index: 60;
-  background: rgba(11, 13, 16, 0.92);
+  background: rgba(15, 33, 51, 0.94);
   backdrop-filter: blur(14px);
   border-bottom: 1px solid var(--border-dark);
 }
@@ -164,7 +164,7 @@ textarea {
 
 .btn-gold {
   background: var(--gold);
-  color: #0b0d10;
+  color: #0f2133;
 }
 
 .btn-gold:hover:not(:disabled) {
@@ -181,12 +181,12 @@ textarea {
 }
 
 .btn-whatsapp {
-  background: #0e7267;
+  background: #144a42;
   color: #fff;
 }
 
 .btn-whatsapp:hover:not(:disabled) {
-  background: #0b5b52;
+  background: #0e3832;
 }
 
 .btn-ghost-light {
@@ -445,9 +445,9 @@ textarea {
 .dp-light-field input:focus-visible,
 .dp-light-field select:focus-visible,
 .dp-light-field textarea:focus-visible {
-  outline: 2px solid #7c6125;
+  outline: 2px solid #7d521b;
   outline-offset: 2px;
-  border-color: #7c6125;
+  border-color: #7d521b;
 }
 
 .dp-tab-btn:focus-visible,
@@ -731,7 +731,7 @@ textarea {
   font-size: 0.74rem;
   letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: #7c6125;
+  color: #7d521b;
   font-weight: 700;
 }
 
@@ -814,7 +814,7 @@ textarea {
 }
 
 .dp-footer {
-  background: #07090b;
+  background: #091521;
   color: rgba(255, 255, 255, 0.72);
   padding: 3.5rem 0 2rem;
   border-top: 1px solid var(--border-dark);

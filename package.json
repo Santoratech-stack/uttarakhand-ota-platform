@@ -1,0 +1,44 @@
+{
+  "name": "doonpeak-ota",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Production-grade Luxury OTA & End-to-End Automated Lead-to-Sales Platform for Dehradun, Uttarakhand",
+  "workspaces": [
+    "packages/*",
+    "services/*",
+    "apps/*"
+  ],
+  "scripts": {
+    "seed": "tsx packages/shared/src/seed_uttarakhand.ts",
+    "dev:api": "tsx watch apps/api/src/server.ts",
+    "start:api": "tsx apps/api/src/server.ts",
+    "dev:web": "vite --config apps/web/vite.config.ts apps/web --host 0.0.0.0 --port 5173",
+    "dev:crm": "vite --config apps/crm/vite.config.ts apps/crm --host 0.0.0.0 --port 5174",
+    "build:web": "vite build --config apps/web/vite.config.ts apps/web",
+    "build:crm": "vite build --config apps/crm/vite.config.ts apps/crm",
+    "typecheck": "tsc -p tsconfig.base.json --noEmit"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2",
+    "lucide-react": "^0.469.0",
+    "pdfkit": "^0.16.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "react-router-dom": "^7.1.1",
+    "zod": "^3.24.1"
+  },
+  "devDependencies": {
+    "@types/cors": "^2.8.17",
+    "@types/express": "^5.0.0",
+    "@types/node": "^22.10.2",
+    "@types/pdfkit": "^0.13.5",
+    "@types/react": "^18.3.17",
+    "@types/react-dom": "^18.3.5",
+    "@vitejs/plugin-react": "^4.3.4",
+    "tsx": "^4.19.2",
+    "typescript": "^5.7.2",
+    "vite": "^6.0.6"
+  }
+}

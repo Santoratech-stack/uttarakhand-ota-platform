@@ -1,0 +1,847 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Uttarakhand OTA &amp; Automated Travel CRM — Complete Interactive Preview</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
+  <style>
+    :root {
+      --background: #f7f5f0;
+      --card: #ffffff;
+      --foreground: #14171c;
+      --muted-foreground: #5a6270;
+      --border: #e4dfd4;
+      --primary: #0b0d10;
+      --primary-foreground: #e2c78a;
+      --success: #0e7267;
+      --warning: #b45309;
+      --error: #b42318;
+    }
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 14px;
+    }
+    .tab-strip::-webkit-scrollbar { height: 4px; }
+    .tab-strip::-webkit-scrollbar-thumb { background: var(--border); border-radius: 99px; }
+    .kanban-scroll::-webkit-scrollbar { height: 8px; }
+    .kanban-scroll::-webkit-scrollbar-thumb { background: var(--border); border-radius: 99px; }
+  </style>
+</head>
+<body class="bg-[var(--background)] text-[var(--foreground)] antialiased p-0 m-0">
+  <!-- Top Bar with Live Brand Customizer -->
+  <header class="sticky top-0 z-30 border-b border-[var(--border)] bg-[var(--card)]/95 backdrop-blur px-4 py-3">
+    <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3 min-w-0">
+        <div class="w-9 h-9 rounded-lg flex items-center justify-center font-bold text-sm shrink-0 border border-[var(--border)]" style="background: var(--primary); color: var(--primary-foreground);" id="brand-mark">D</div>
+        <div class="min-w-0">
+          <div class="font-bold text-sm truncate" id="header-brand-name">DoonPeak Journeys</div>
+          <div class="text-xs text-[var(--muted-foreground)] truncate">Dehradun · <span id="header-domain">doonpeak.in</span> · Interactive Preview</div>
+        </div>
+      </div>
+
+      <!-- View Switcher -->
+      <nav class="tab-strip flex items-center gap-1.5 overflow-x-auto whitespace-nowrap" role="tablist">
+        <button data-view="storefront" class="view-tab px-3 py-1.5 rounded-md text-xs font-semibold border border-[var(--border)] cursor-pointer transition">Storefront (12 Packages)</button>
+        <button data-view="crm" class="view-tab px-3 py-1.5 rounded-md text-xs font-semibold border border-[var(--border)] cursor-pointer transition">Travel CRM &amp; WhatsApp <span id="crm-badge" class="ml-1 px-1.5 py-0.5 rounded-full text-xs border border-[var(--border)]">6</span></button>
+        <button data-view="launch" class="view-tab px-3 py-1.5 rounded-md text-xs font-semibold border border-[var(--border)] cursor-pointer transition">Go-Live Checklist</button>
+      </nav>
+
+      <!-- Live Brand Name & Domain Tester -->
+      <div class="flex flex-wrap items-center gap-2 text-xs">
+        <input id="input-brand" type="text" value="DoonPeak Journeys" placeholder="Try brand name…" aria-label="Test brand name"
+          class="px-2.5 py-1.5 rounded-md border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)] w-36 focus:outline-none" />
+        <input id="input-domain" type="text" value="doonpeak.in" placeholder="yourdomain.in" aria-label="Test domain name"
+          class="px-2.5 py-1.5 rounded-md border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)] w-28 focus:outline-none" />
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-7xl mx-auto px-4 py-5 space-y-6">
+    <!-- Toast -->
+    <div id="toast" class="hidden fixed bottom-5 right-5 z-50 px-4 py-3 rounded-lg border border-[var(--border)] bg-[var(--card)] shadow-lg text-xs font-semibold max-w-sm"></div>
+
+    <!-- ==================== VIEW 1: STOREFRONT ==================== -->
+    <section id="view-storefront" class="space-y-6">
+      <!-- Editorial Hero -->
+      <div class="rounded-2xl border border-[var(--border)] overflow-hidden relative bg-[var(--card)]">
+        <div class="relative p-6 md:p-10">
+          <!-- Subtle decorative SVG alpine peaks -->
+          <svg viewBox="0 0 1200 220" preserveAspectRatio="none" class="w-full h-36 md:h-44 absolute inset-x-0 bottom-0 opacity-20 pointer-events-none" aria-hidden="true">
+            <path d="M0 220 L0 155 L140 85 L270 140 L430 45 L590 125 L760 28 L930 118 L1080 65 L1200 135 L1200 220 Z" fill="var(--primary)" />
+            <path d="M0 220 L0 180 L190 125 L350 165 L520 90 L700 150 L880 78 L1040 142 L1200 110 L1200 220 Z" fill="var(--foreground)" opacity="0.35" />
+          </svg>
+
+          <div class="relative z-10 space-y-4 max-w-4xl">
+            <div class="text-xs uppercase tracking-widest font-semibold text-[var(--muted-foreground)]">
+              <span class="dyn-brand">DoonPeak Journeys</span> · Dehradun, Uttarakhand · Winter 2026–27
+            </div>
+            <h1 class="text-2xl md:text-4xl font-bold tracking-tight leading-tight">
+              Curated Snowfall Journeys Across Uttarakhand
+            </h1>
+            <p class="text-sm md:text-base text-[var(--muted-foreground)] max-w-2xl">
+              Private snow-chain Innova Crystas, heated alpine chalets facing Nanda Devi &amp; Panchachuli, exact INR pricing with GST breakdowns, 0-second WhatsApp brochures, and 5-minute Dehradun specialist callbacks.
+            </p>
+
+            <!-- Multi-Tab Search Bar (All 4 Complete Forms) -->
+            <div class="rounded-xl border border-[var(--border)] bg-[var(--background)] p-3 space-y-3">
+              <div class="tab-strip flex items-center gap-1.5 overflow-x-auto whitespace-nowrap pb-2 border-b border-[var(--border)]">
+                <button data-search="packages" class="search-tab px-3 py-1.5 rounded-md text-xs font-semibold cursor-pointer border border-[var(--border)]">Holiday Packages</button>
+                <button data-search="flights" class="search-tab px-3 py-1.5 rounded-md text-xs font-semibold cursor-pointer border border-[var(--border)]">Flights</button>
+                <button data-search="hotels" class="search-tab px-3 py-1.5 rounded-md text-xs font-semibold cursor-pointer border border-[var(--border)]">Hotels</button>
+                <button data-search="cabs" class="search-tab px-3 py-1.5 rounded-md text-xs font-semibold cursor-pointer border border-[var(--border)]">Snow-Chain Cabs</button>
+              </div>
+
+              <!-- Packages Form -->
+              <div id="form-packages" class="grid grid-cols-1 sm:grid-cols-4 gap-2.5 items-end">
+                <div>
+                  <label class="block text-xs text-[var(--muted-foreground)] mb-1">Destination</label>
+                  <select id="search-dest" class="w-full px-2.5 py-2 rounded-md border border-[var(--border)] bg-[var(--card)] text-[var(--foreground)] text-xs">
+                    <option value="All">All Uttarakhand Snow Circuits</option>
+                    <option value="Auli">Auli &amp; Joshimath Ski Slopes</option>
+                    <option value="Chopta-Tungnath">Chopta-Tungnath &amp; Chandrashila</option>
+                    <option value="Mussoorie-Dhanaulti">Mussoorie &amp; Dhanaulti</option>
+                    <option value="Nainital-Bhimtal">Nainital &amp; Bhimtal Lakes</option>
+                    <option value="Rishikesh-Shivpuri">Rishikesh &amp; Shivpuri Glamping</option>
+                    <option value="Munsiyari">Munsiyari &amp; Panchachuli</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="block text-xs text-[var(--muted-foreground)] mb-1">Travel Date</label>
+                  <input id="search-date" type="date" value="2027-01-18" class="w-full px-2.5 py-2 rounded-md border border-[var(--border)] bg-[var(--card)] text-[var(--foreground)] text-xs" />
+                </div>
+                <div>
+                  <label class="block text-xs text-[var(--muted-foreground)] mb-1">Travelers</label>
+                  <select id="search-pax" class="w-full px-2.5 py-2 rounded-md border border-[var(--border)] bg-[var(--card)] text-[var(--foreground)] text-xs">
+                    <option value="2">2 Adults</option><option value="4">4 Travelers</option><option value="6">6 Travelers</option>
+                  </select>
+                </div>
+                <button type="button" class="btn-search-go px-4 py-2 rounded-md text-xs font-bold cursor-pointer" style="background: var(--primary); color: var(--primary-foreground);">Explore Packages</button>
+              </div>
+
+              <!-- Full Flight Form -->
+              <div id="form-flights" class="hidden space-y-2.5 text-xs">
+                <div class="flex gap-2">
+                  <button type="button" id="pf-ow" class="px-2.5 py-1 rounded-full border border-[var(--border)] font-semibold cursor-pointer" style="background:var(--primary);color:var(--primary-foreground);">One-Way</button>
+                  <button type="button" id="pf-rt" class="px-2.5 py-1 rounded-full border border-[var(--border)] font-semibold cursor-pointer">Round-Trip</button>
+                </div>
+                <div class="grid grid-cols-2 sm:grid-cols-5 gap-2 items-end">
+                  <div><label class="block text-[var(--muted-foreground)] mb-1">From</label><select id="pf-from" class="w-full px-2 py-2 rounded border border-[var(--border)] bg-[var(--card)]"><option value="DEL">Delhi (DEL)</option><option value="BOM">Mumbai (BOM)</option><option value="BLR">Bengaluru (BLR)</option><option value="HYD">Hyderabad (HYD)</option><option value="DED">Dehradun (DED)</option></select></div>
+                  <div><label class="block text-[var(--muted-foreground)] mb-1">To</label><select id="pf-to" class="w-full px-2 py-2 rounded border border-[var(--border)] bg-[var(--card)]"><option value="DED">Dehradun (DED)</option><option value="PGH">Pantnagar (PGH)</option><option value="DEL">Delhi (DEL)</option></select></div>
+                  <div><label class="block text-[var(--muted-foreground)] mb-1">Departure</label><input id="pf-dep" type="date" value="2027-01-18" class="w-full px-2 py-2 rounded border border-[var(--border)] bg-[var(--card)]" /></div>
+                  <div><label class="block text-[var(--muted-foreground)] mb-1">Return</label><input id="pf-ret" type="date" value="2027-01-22" disabled class="w-full px-2 py-2 rounded border border-[var(--border)] bg-[var(--card)] opacity-50" /></div>
+                  <div><label class="block text-[var(--muted-foreground)] mb-1">Cabin</label><select id="pf-cabin" class="w-full px-2 py-2 rounded border border-[var(--border)] bg-[var(--card)]"><option>Economy</option><option>Premium Economy</option><option>Business</option></select></div>
+                </div>
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 items-end">
+                  <div><label class="block text-[var(--muted-foreground)] mb-1">Adults (12+)</label><select id="pf-a" class="w-full px-2 py-2 rounded border border-[var(--border)] bg-[var(--card)]"><option>1</option><option selected>2</option><option>3</option><option>4</option></select></div>
+                  <div><label class="block text-[var(--muted-foreground)] mb-1">Children (2–11)</label><select id="pf-c" class="w-full px-2 py-2 rounded border border-[var(--border)] bg-[var(--card)]"><option selected>0</option><option>1</option><option>2</option></select></div>
+                  <div><label class="block text-[var(--muted-foreground)] mb-1">Infants (&lt;2)</label><select id="pf-i" class="w-full px-2 py-2 rounded border border-[var(--border)] bg-[var(--card)]"><option selected>0</option><option>1</option></select></div>
+                  <button type="button" class="btn-search-go px-4 py-2 rounded-md text-xs font-bold cursor-pointer" style="background: var(--primary); color: var(--primary-foreground);">Search Flights</button>
+                </div>
+              </div>
+
+              <!-- Full Hotel Form -->
+              <div id="form-hotels" class="hidden space-y-2.5 text-xs">
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 items-end">
+                  <div><label class="block text-[var(--muted-foreground)] mb-1">City / Hill Station</label><select id="ph-city" class="w-full px-2 py-2 rounded border border-[var(--border)] bg-[var(--card)]"><option>Auli</option><option>Chopta</option><option>Mussoorie</option><option>Dhanaulti</option><option>Nainital</option><option>Rishikesh</option><option>Munsiyari</option></select></div>
+                  <div><label class="block text-[var(--muted-foreground)] mb-1">Check-in</label><input id="ph-in" type="date" value="2027-01-18" class="w-full px-2 py-2 rounded border border-[var(--border)] bg-[var(--card)]" /></div>
+                  <div><label class="block text-[var(--muted-foreground)] mb-1">Check-out</label><input id="ph-out" type="date" value="2027-01-21" class="w-full px-2 py-2 rounded border border-[var(--border)] bg-[var(--card)]" /></div>
+                  <div><label class="block text-[var(--muted-foreground)] mb-1">Property Tier</label><select id="ph-tier" class="w-full px-2 py-2 rounded border border-[var(--border)] bg-[var(--card)]"><option>All</option><option>3-Star</option><option>4-Star</option><option>Luxury</option></select></div>
+                </div>
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 items-end">
+                  <div><label class="block text-[var(--muted-foreground)] mb-1">Rooms</label><select id="ph-r" class="w-full px-2 py-2 rounded border border-[var(--border)] bg-[var(--card)]"><option>1</option><option>2</option><option>3</option></select></div>
+                  <div><label class="block text-[var(--muted-foreground)] mb-1">Adults</label><select id="ph-a" class="w-full px-2 py-2 rounded border border-[var(--border)] bg-[var(--card)]"><option>1</option><option selected>2</option><option>4</option><option>6</option></select></div>
+                  <div><label class="block text-[var(--muted-foreground)] mb-1">Children</label><select id="ph-c" class="w-full px-2 py-2 rounded border border-[var(--border)] bg-[var(--card)]"><option selected>0</option><option>1</option><option>2</option></select></div>
+                  <button type="button" class="btn-search-go px-4 py-2 rounded-md text-xs font-bold cursor-pointer" style="background: var(--primary); color: var(--primary-foreground);">Search Hotels</button>
+                </div>
+              </div>
+
+              <!-- Full Cab Form -->
+              <div id="form-cabs" class="hidden space-y-2.5 text-xs">
+                <div class="flex gap-2">
+                  <button type="button" id="pc-ow" class="px-2.5 py-1 rounded-full border border-[var(--border)] font-semibold cursor-pointer">One-Way</button>
+                  <button type="button" id="pc-rt" class="px-2.5 py-1 rounded-full border border-[var(--border)] font-semibold cursor-pointer" style="background:var(--primary);color:var(--primary-foreground);">Round-Trip</button>
+                </div>
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 items-end">
+                  <div><label class="block text-[var(--muted-foreground)] mb-1">Pickup Hub</label><select id="pc-from" class="w-full px-2 py-2 rounded border border-[var(--border)] bg-[var(--card)]"><option>Dehradun Airport (DED)</option><option>Delhi NCR</option><option>Rishikesh / Haridwar</option><option>Kathgodam Station</option></select></div>
+                  <div><label class="block text-[var(--muted-foreground)] mb-1">Drop / Circuit</label><select id="pc-to" class="w-full px-2 py-2 rounded border border-[var(--border)] bg-[var(--card)]"><option>Auli / Joshimath</option><option>Chopta / Tungnath</option><option>Mussoorie / Dhanaulti</option><option>Nainital / Bhimtal</option><option>Munsiyari</option></select></div>
+                  <div><label class="block text-[var(--muted-foreground)] mb-1">Pickup Date</label><input id="pc-dep" type="date" value="2027-01-18" class="w-full px-2 py-2 rounded border border-[var(--border)] bg-[var(--card)]" /></div>
+                  <div><label class="block text-[var(--muted-foreground)] mb-1">Return Date</label><input id="pc-ret" type="date" value="2027-01-22" class="w-full px-2 py-2 rounded border border-[var(--border)] bg-[var(--card)]" /></div>
+                </div>
+                <div class="grid grid-cols-2 sm:grid-cols-3 gap-2 items-end">
+                  <div><label class="block text-[var(--muted-foreground)] mb-1">Pickup Time</label><input id="pc-time" type="time" value="09:30" class="w-full px-2 py-2 rounded border border-[var(--border)] bg-[var(--card)]" /></div>
+                  <div><label class="block text-[var(--muted-foreground)] mb-1">Passengers</label><select id="pc-pax" class="w-full px-2 py-2 rounded border border-[var(--border)] bg-[var(--card)]"><option>2</option><option selected>4</option><option>6</option><option>12</option></select></div>
+                  <button type="button" class="btn-search-go px-4 py-2 rounded-md text-xs font-bold cursor-pointer" style="background: var(--primary); color: var(--primary-foreground);">Search Cabs</button>
+                </div>
+              </div>
+              <div id="search-results" class="hidden pt-2 border-t border-[var(--border)] space-y-2"></div>
+            </div>
+
+            <div class="flex flex-wrap gap-x-5 gap-y-2 text-xs text-[var(--muted-foreground)]">
+              <span>✓ GST Tax Invoices (SAC 9985)</span>
+              <span>✓ 5-Min Dehradun Callback SLA</span>
+              <span>✓ Razorpay Test/Live Ready</span>
+              <span>✓ 4.9 / 5 across 1,700+ Travelers</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Destination Filter Bar -->
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <h2 class="text-lg font-bold">Seeded Uttarakhand Winter Packages (<span id="pkg-count">12</span>)</h2>
+          <p class="text-xs text-[var(--muted-foreground)]">Click any package to test the live INR/GST calculator, 0s WhatsApp quote, and Razorpay checkout (syncs live to the CRM tab!).</p>
+        </div>
+        <div class="tab-strip flex gap-1.5 overflow-x-auto whitespace-nowrap" id="dest-filters"></div>
+      </div>
+
+      <!-- 12 Package Grid -->
+      <div id="pkg-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+
+      <!-- Preview Notice -->
+      <div class="rounded-xl border border-[var(--border)] bg-[var(--card)] p-4 text-xs text-[var(--muted-foreground)] flex flex-wrap items-center justify-between gap-2">
+        <span>This interactive preview runs completely in-browser with the exact 12 seeded packages, INR/GST pricing engine, and live CRM sync. Changes made here (quotes/bookings) immediately populate the <strong>Travel CRM &amp; WhatsApp</strong> tab.</span>
+        <span class="font-mono text-[var(--foreground)]">Preview Sandbox · Zero Setup</span>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 2: TRAVEL CRM ==================== -->
+    <section id="view-crm" class="hidden space-y-4">
+      <div id="sla-banner" class="rounded-xl border border-[var(--border)] bg-[var(--card)] p-3.5 flex flex-wrap items-center justify-between gap-3">
+        <div class="text-xs">
+          <strong class="text-sm">5-Minute Callback SLA Alert</strong>
+          <div class="text-[var(--muted-foreground)]" id="sla-text">Checking active leads…</div>
+        </div>
+        <button id="btn-ack-sla" type="button" class="px-3 py-1.5 rounded-md text-xs font-semibold cursor-pointer border border-[var(--border)]" style="background: var(--primary); color: var(--primary-foreground);">
+          Mark Latest Called
+        </button>
+      </div>
+
+      <!-- KPIs -->
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
+        <div class="rounded-xl border border-[var(--border)] bg-[var(--card)] p-3.5">
+          <div class="text-xs text-[var(--muted-foreground)] uppercase">Pipeline Value</div>
+          <div class="text-xl font-bold mt-1" id="kpi-value">₹0</div>
+        </div>
+        <div class="rounded-xl border border-[var(--border)] bg-[var(--card)] p-3.5">
+          <div class="text-xs text-[var(--muted-foreground)] uppercase">Dedup Leads (+91)</div>
+          <div class="text-xl font-bold mt-1" id="kpi-leads">0</div>
+        </div>
+        <div class="rounded-xl border border-[var(--border)] bg-[var(--card)] p-3.5">
+          <div class="text-xs text-[var(--muted-foreground)] uppercase">Token Paid / Won</div>
+          <div class="text-xl font-bold mt-1" style="color: var(--success);" id="kpi-won">0</div>
+        </div>
+        <div class="rounded-xl border border-[var(--border)] bg-[var(--card)] p-3.5">
+          <div class="text-xs text-[var(--muted-foreground)] uppercase">WhatsApp Logs</div>
+          <div class="text-xl font-bold mt-1" id="kpi-wa">0</div>
+        </div>
+      </div>
+
+      <!-- Dehradun Agents -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3" id="agent-grid"></div>
+
+      <!-- 7-Stage Kanban -->
+      <div class="kanban-scroll flex gap-3 overflow-x-auto pb-3" id="kanban-board"></div>
+
+      <!-- WhatsApp & Bookings Logs -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+        <div class="rounded-xl border border-[var(--border)] bg-[var(--card)] p-4 space-y-2">
+          <h3 class="text-sm font-bold">Recent WhatsApp Cloud Messages (0s Auto + Drip)</h3>
+          <div id="wa-log-list" class="space-y-2 text-xs"></div>
+        </div>
+        <div class="rounded-xl border border-[var(--border)] bg-[var(--card)] p-4 space-y-2">
+          <h3 class="text-sm font-bold">Razorpay-Verified Bookings &amp; Vouchers</h3>
+          <div id="booking-list" class="space-y-2 text-xs"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 3: GO-LIVE CHECKLIST ==================== -->
+    <section id="view-launch" class="hidden space-y-4">
+      <div class="rounded-xl border border-[var(--border)] bg-[var(--card)] p-5 space-y-2">
+        <h2 class="text-lg font-bold">What You Need to Provide to Go Live</h2>
+        <p class="text-xs text-[var(--muted-foreground)]">Brand name &amp; domain are totally fine as placeholders right now — once finalized, we can centralize them in one config file and update all 13 source files (storefront, CRM, PDF vouchers, WhatsApp templates, SEO tags) in under a minute.</p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs" id="checklist-grid"></div>
+    </section>
+  </main>
+
+  <!-- Package Detail & Calculator Modal -->
+  <div id="pkg-modal" class="hidden fixed inset-0 z-40 bg-black/60 backdrop-blur-sm flex items-center justify-center p-3">
+    <div class="w-full max-w-2xl max-h-[90vh] overflow-y-auto rounded-2xl border border-[var(--border)] bg-[var(--card)] p-5 space-y-4">
+      <div class="flex items-start justify-between gap-3">
+        <div>
+          <div class="text-xs uppercase font-semibold text-[var(--muted-foreground)]" id="m-meta"></div>
+          <h2 class="text-xl font-bold" id="m-title"></h2>
+          <p class="text-xs text-[var(--muted-foreground)]" id="m-sub"></p>
+        </div>
+        <button id="m-close" type="button" class="px-2.5 py-1 rounded-md border border-[var(--border)] text-xs font-semibold cursor-pointer">Close</button>
+      </div>
+
+      <!-- Calculator Controls -->
+      <div class="rounded-xl border border-[var(--border)] bg-[var(--background)] p-4 space-y-3">
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 text-xs">
+          <div>
+            <label class="block text-[var(--muted-foreground)] mb-1">Travel Date</label>
+            <input id="c-date" type="date" value="2027-01-18" class="w-full px-2.5 py-1.5 rounded border border-[var(--border)] bg-[var(--card)] text-[var(--foreground)]" />
+          </div>
+          <div>
+            <label class="block text-[var(--muted-foreground)] mb-1">Adults (12+)</label>
+            <select id="c-adults" class="w-full px-2.5 py-1.5 rounded border border-[var(--border)] bg-[var(--card)] text-[var(--foreground)]">
+              <option value="1">1</option><option value="2" selected>2</option><option value="3">3</option><option value="4">4</option><option value="6">6</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-[var(--muted-foreground)] mb-1">Children (5–11)</label>
+            <select id="c-children" class="w-full px-2.5 py-1.5 rounded border border-[var(--border)] bg-[var(--card)] text-[var(--foreground)]">
+              <option value="0" selected>0</option><option value="1">1</option><option value="2">2</option><option value="3">3</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-3 gap-2 text-xs" id="c-tiers"></div>
+
+        <div class="text-xs">
+          <label class="block text-[var(--muted-foreground)] mb-1">Cab Transfer Add-on</label>
+          <select id="c-cab" class="w-full px-2.5 py-1.5 rounded border border-[var(--border)] bg-[var(--card)] text-[var(--foreground)]">
+            <option value="0">Self-arranged (No cab transfer)</option>
+            <option value="4500">Dehradun Airport / Station Sedan — +₹4,500</option>
+            <option value="9800" selected>Dehradun / Rishikesh Innova Crysta (Snow Chains) — +₹9,800</option>
+            <option value="18500">Delhi NCR Door-to-Door Innova Crysta — +₹18,500</option>
+            <option value="28500">Delhi Group Maharaja Tempo Traveller — +₹28,500</option>
+          </select>
+        </div>
+
+        <!-- GST Breakdown -->
+        <div class="border-t border-[var(--border)] pt-3 space-y-1 text-xs" id="c-breakdown"></div>
+      </div>
+
+      <!-- Lead / Checkout Form -->
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 text-xs">
+        <input id="lead-name" placeholder="Full Name (e.g. Ankur Sharma)" class="px-2.5 py-2 rounded border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)]" />
+        <input id="lead-phone" placeholder="+91 Mobile (10 digits)" class="px-2.5 py-2 rounded border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)]" />
+        <input id="lead-email" placeholder="Email for GST invoice" class="px-2.5 py-2 rounded border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)]" />
+      </div>
+
+      <div class="flex flex-wrap gap-2">
+        <button id="btn-wa-sim" type="button" class="flex-1 px-4 py-2.5 rounded-lg text-xs font-bold cursor-pointer border border-[var(--border)]" style="background: var(--success); color: #fff;">
+          Get Instant Quote on WhatsApp (Syncs to CRM)
+        </button>
+        <button id="btn-pay-sim" type="button" class="flex-1 px-4 py-2.5 rounded-lg text-xs font-bold cursor-pointer border border-transparent" style="background: var(--primary); color: var(--primary-foreground);">
+          Book 25% Token (Razorpay Test)
+        </button>
+      </div>
+
+      <div id="m-feedback" class="hidden rounded-lg border border-[var(--border)] bg-[var(--background)] p-3 text-xs space-y-1"></div>
+
+      <!-- Highlights / Itinerary Preview -->
+      <div class="border-t border-[var(--border)] pt-3 space-y-2 text-xs">
+        <div class="font-bold uppercase tracking-wide text-[var(--muted-foreground)]">Sample Day-Wise Route &amp; Inclusions</div>
+        <div id="m-itin" class="space-y-1.5 text-[var(--muted-foreground)]"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Mandatory Loss Reason Modal -->
+  <div id="loss-modal" class="hidden fixed inset-0 z-50 bg-black/60 flex items-center justify-center p-4">
+    <div class="w-full max-w-sm rounded-xl border border-[var(--border)] bg-[var(--card)] p-4 space-y-3 text-xs">
+      <h3 class="text-sm font-bold">Mandatory Loss Reason</h3>
+      <p class="text-[var(--muted-foreground)]">Required before moving this lead to <strong>Lost</strong>.</p>
+      <input id="loss-input" placeholder="e.g. Budget mismatch / Trip postponed" class="w-full px-3 py-2 rounded border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)]" />
+      <div class="flex justify-end gap-2">
+        <button id="loss-cancel" type="button" class="px-3 py-1.5 rounded border border-[var(--border)] cursor-pointer">Cancel</button>
+        <button id="loss-confirm" type="button" class="px-3 py-1.5 rounded font-bold cursor-pointer" style="background: var(--error); color: #fff;">Confirm Lost</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const PACKAGES = [
+      { id: 'pkg-auli-signature', dest: 'Auli', nd: '4N/5D', title: 'Auli & Joshimath Signature Ski Escape', sub: 'Asia’s highest ropeway, powder ski slopes & heated cedar chalets facing Nanda Devi', snow: 96, alt: 10006, rating: 4.9, reviews: 184, t3: 18999, t4: 26999, lux: 41999, days: ['Dehradun → Joshimath via Devprayag', 'Auli Gondola Ascent & Beginner Ski Clinic', 'Gorson Bugyal Snow Trek & Artificial Lake Sunset', 'Narsingh Temple & Rudraprayag Riverside Lodge', 'Departure to Dehradun Airport (DED)'] },
+      { id: 'pkg-auli-chopta-grand', dest: 'Auli', nd: '5N/6D', title: 'Auli & Chopta-Tungnath Grand Winter Circuit', sub: 'Garhwal’s finest two-valley snow expedition combining ski slopes with Mini Switzerland', snow: 94, alt: 12073, rating: 4.9, reviews: 142, t3: 22499, t4: 31499, lux: 47999, days: ['Dehradun → Sari / Chopta Base', 'Tungnath Snow Trek & Chandrashila Ridge', 'Chopta → Joshimath & Hot Springs', 'Full Day Auli Skiing & Gorson Bugyal', 'Descend to Rishikesh Ganga Aarti', 'Departure to Dehradun'] },
+      { id: 'pkg-chopta-tungnath-snow', dest: 'Chopta-Tungnath', nd: '3N/4D', title: 'Chopta-Tungnath & Chandrashila Snow Expedition', sub: 'Private guided winter climb to 13,123 ft with Deoriatal sunrise reflection camp', snow: 92, alt: 13123, rating: 4.8, reviews: 216, t3: 12999, t4: 18499, lux: 28999, days: ['Dehradun → Sari Village', 'Deoriatal Sunrise Hike & Chopta Camp', 'Tungnath & Chandrashila Summit Attempt', 'Return to Dehradun / Rishikesh'] },
+      { id: 'pkg-chopta-couple-retreat', dest: 'Chopta-Tungnath', nd: '4N/5D', title: 'Chopta & Deoriatal Boutique Winter Retreat', sub: 'Slow-paced alpine romance with private fireplace domes & mountain dining', snow: 88, alt: 8790, rating: 4.9, reviews: 79, t3: 16499, t4: 23999, lux: 36999, days: ['Dehradun → Ukhimath Valley', 'Deoriatal Walk & Chopta Hearth Suite', 'Guided Tungnath Forest Trail', 'Candlelight Bonfire → Rishikesh', 'Wellness Morning & Departure'] },
+      { id: 'pkg-mussoorie-dhanaulti-royale', dest: 'Mussoorie-Dhanaulti', nd: '3N/4D', title: 'Mussoorie & Dhanaulti Cloud Forest Royale', sub: 'Heritage colonial estates, Landour bakehouses & frost-draped Surkanda Devi', snow: 74, alt: 8900, rating: 4.8, reviews: 312, t3: 14999, t4: 22999, lux: 39999, days: ['Dehradun → Mussoorie Heritage Suite', 'Landour Bakehouse Trail & Lal Tibba', 'Dhanaulti Eco Park & Surkanda Ropeway', 'Kempty Brunch & Dehradun Drop'] },
+      { id: 'pkg-mussoorie-kanatal-honeymoon', dest: 'Mussoorie-Dhanaulti', nd: '4N/5D', title: 'Mussoorie & Kanatal Luxury Winter Honeymoon', sub: 'Intimate pine-ridge chalets, private terrace dining & sweeping winterline views', snow: 78, alt: 8500, rating: 4.9, reviews: 128, t3: 21999, t4: 31999, lux: 52999, days: ['Arrive Dehradun → Landour Sanctuary', 'Private Mussoorie Winterline Day', 'Drive to Kanatal Glass Chalet', 'Kodia Forest Walk & Tehri Lake', 'Transfer to Dehradun Airport'] },
+      { id: 'pkg-nainital-bhimtal-lakes', dest: 'Nainital-Bhimtal', nd: '3N/4D', title: 'Nainital & Bhimtal Lake Palace Escape', sub: 'Heritage lakeside manors, misty oak promenades & crisp Kumaon horizons', snow: 62, alt: 6837, rating: 4.8, reviews: 245, t3: 13999, t4: 20999, lux: 34999, days: ['Kathgodam → Nainital Lakefront', 'Snow View Ropeway & Twilight Boating', 'Bhimtal, Naukuchiatal & Sattal Lakes', 'Return to Kathgodam / Pantnagar'] },
+      { id: 'pkg-nainital-mukteshwar-kumaon', dest: 'Nainital-Bhimtal', nd: '4N/5D', title: 'Nainital, Mukteshwar & Pangot Snow Circuit', sub: 'Quiet Kumaoni orchard cottages & 180° Trishul–Nanda Devi panoramas', snow: 79, alt: 7500, rating: 4.8, reviews: 112, t3: 17999, t4: 25999, lux: 39999, days: ['Kathgodam → Bhimtal Retreat', 'Nainital & Pangot Bird Reserve', 'Mukteshwar Apple Orchards & Cliffs', 'Slow Day & Wood-Fired Kumaoni Feast', 'Departure to Kathgodam'] },
+      { id: 'pkg-rishikesh-shivpuri-luxury-camp', dest: 'Rishikesh-Shivpuri', nd: '3N/4D', title: 'Rishikesh & Shivpuri Luxury Ganga Glamping', sub: 'Private riverside canvas suites, Grade III+ rafting & twilight Ganga Aarti', snow: 15, alt: 1220, rating: 4.9, reviews: 289, t3: 11999, t4: 17999, lux: 36999, days: ['Dehradun → Shivpuri River Pavilion', '16 km Ganga Rafting & Tapovan Aarti', 'Sunrise Yoga, Vashistha Gufa & Beatles Ashram', 'Brunch & Airport Drop'] },
+      { id: 'pkg-rishikesh-mussoorie-duo', dest: 'Rishikesh-Shivpuri', nd: '4N/5D', title: 'Rishikesh & Mussoorie River-to-Ridge Escape', sub: 'Pair tranquil Ganga mornings with fireplace winter evenings in Landour', snow: 65, alt: 7500, rating: 4.8, reviews: 167, t3: 16999, t4: 24999, lux: 41999, days: ['Dehradun → Shivpuri Glamping', 'Rafting, Laxman Jhula & Aarti', 'Ascend to Mussoorie & Landour Ridge', 'Lal Tibba & Dhanaulti Snow Point', 'Dehradun Departure'] },
+      { id: 'pkg-munsiyari-panchachuli', dest: 'Munsiyari', nd: '5N/6D', title: 'Munsiyari & Panchachuli Snow Peaks Expedition', sub: 'Remote Kumaon frontier facing five towering snow spires from glass lodges', snow: 91, alt: 11500, rating: 5.0, reviews: 94, t3: 23999, t4: 33499, lux: 49999, days: ['Kathgodam → Binsar Ridge', 'Binsar → Munsiyari via Birthi Falls', 'Khaliya Top Guided Snow Trek', 'Bhotia Artisan Village & Sunset Chai', 'Chaukori Tea Estate Bungalow', 'Departure to Kathgodam'] },
+      { id: 'pkg-kumaon-grand-munsiyari-nainital', dest: 'Munsiyari', nd: '6N/7D', title: 'Grand Kumaon: Nainital, Binsar & Munsiyari Odyssey', sub: 'Flagship 7-day journey from emerald lakes to the Panchachuli glacier wall', snow: 89, alt: 11500, rating: 4.9, reviews: 73, t3: 27999, t4: 39499, lux: 58999, days: ['Kathgodam → Nainital Lakefront', 'Binsar Wildlife Sanctuary', 'Jageshwar → Chaukori Tea Ridge', 'Chaukori → Munsiyari via Birthi Falls', 'Khaliya Top Snow Ridge', 'Bhimtal Lake Sanctuary', 'Departure to Kathgodam'] },
+    ];
+
+    const STAGES = ['New Lead', 'WhatsApp Itinerary Sent', 'Follow-up Scheduled', 'Custom Quote', 'Token Paid', 'Confirmed', 'Lost'];
+    const AGENTS = [
+      { id: 'a1', name: 'Arjun Rawat', shift: '08:30–17:30 IST', langs: 'EN/HI/Garhwali' },
+      { id: 'a2', name: 'Kavya Negi', shift: '09:30–18:30 IST', langs: 'EN/HI/Kumaoni' },
+      { id: 'a3', name: 'Rohan Bisht', shift: '10:30–19:30 IST', langs: 'EN/HI/Garhwali' },
+      { id: 'a4', name: 'Meera Joshi', shift: '12:00–21:00 IST', langs: 'EN/HI/Kumaoni' },
+    ];
+    let rrIdx = 0;
+
+    let LEADS = [
+      { id: 'l1', name: 'Aarav Sharma', phone: '+919811223344', pkg: 'Auli & Joshimath Signature Ski Escape', tier: 'Luxury', amt: 98488, stage: 'Custom Quote', intent: 'Hot', utm: 'google / uttarakhand_winter', agent: 'Arjun Rawat', dup: 0, slaAck: false },
+      { id: 'l2', name: 'Sneha Kulkarni', phone: '+919820445566', pkg: 'Chopta-Tungnath & Chandrashila', tier: '4-Star', amt: 97121, stage: 'WhatsApp Itinerary Sent', intent: 'Hot', utm: 'instagram / chopta_republic_day', agent: 'Kavya Negi', dup: 0, slaAck: false },
+      { id: 'l3', name: 'Harshvardhan Patel', phone: '+919898112200', pkg: 'Munsiyari & Panchachuli Peaks', tier: '4-Star', amt: 101743, stage: 'Follow-up Scheduled', intent: 'Warm', utm: 'google / seo_munsiyari', agent: 'Rohan Bisht', dup: 0, slaAck: true },
+      { id: 'l4', name: 'Divya Menon', phone: '+919945001122', pkg: 'Mussoorie & Dhanaulti Royale', tier: '4-Star', amt: 82003, stage: 'New Lead', intent: 'Flight/Hotel Quote', utm: 'google / mussoorie_winterline', agent: 'Meera Joshi', dup: 0, slaAck: false },
+      { id: 'l5', name: 'Vikram Sethi', phone: '+919810334455', pkg: 'Nainital & Bhimtal Lake Palace', tier: '4-Star', amt: 63523, stage: 'Token Paid', intent: 'Hot', utm: 'google / kumaon_winter_lakes', agent: 'Arjun Rawat', dup: 1, slaAck: true },
+      { id: 'l6', name: 'Tanvi Verma', phone: '+919717889900', pkg: 'Rishikesh & Shivpuri Glamping', tier: '4-Star', amt: 61422, stage: 'Confirmed', intent: 'Warm', utm: 'instagram / reels_ganga_camp', agent: 'Kavya Negi', dup: 0, slaAck: true },
+    ];
+    let WA_LOGS = [
+      { dir: 'OUT', phone: '+919820445566', tpl: 'instant_itinerary_reply_0s', text: 'Brochure PDF & quote ₹97,121 sent in 0s. Specialist Kavya Negi calling within 5 mins.' },
+      { dir: 'OUT', phone: '+919810334455', tpl: 'booking_confirmed_voucher', text: 'Booking DP26207565 confirmed! GST invoice & PDF voucher link dispatched.' },
+    ];
+    let BOOKINGS = [
+      { ref: 'DP26207565', name: 'Vikram Sethi', pkg: 'Nainital & Bhimtal Lake Palace', paid: 15900, total: 63523, status: 'confirmed' },
+    ];
+
+    const CHECKLIST = [
+      { title: '1. Brand & Legal Identity', badge: 'Placeholder Active', items: ['Final brand name & domain (.in / .com) — we will update all files in 1 pass', 'Registered company name, Dehradun street address, GSTIN & PAN for tax invoices', 'Official support phone, WhatsApp business number & email address', 'Optional: logo SVG/PNG if you have one ready (otherwise clean serif wordmark)'] },
+      { title: '2. Payment Gateway (Razorpay)', badge: 'Test Mode Ready', items: ['Razorpay live Key ID, Key Secret & Webhook Secret (after KYC approval)', 'Webhook URL to register: https://yourdomain/api/webhooks/razorpay', 'Confirm token percentage (currently 25% refundable token, min ₹5,000)'] },
+      { title: '3. Official WhatsApp Cloud API', badge: 'Sandbox Ready', items: ['Choose BSP: Meta Cloud API direct, Interakt, AiSensy, or Wati', 'Approved template names for 0s reply, 24h/72h drips & booking voucher', 'API token / Phone Number ID & webhook verify token (entered via secure prompt)'] },
+      { title: '4. Live B2B Inventory APIs', badge: 'Adapters Built', items: ['Flights / Hotels provider keys (TBO, Trawex, Amadeus, or Duffel)', 'Until KYC completes, the realistic Indian sandbox adapter stays active', 'No code rewrite needed — swap INVENTORY_PROVIDER in .env'] },
+      { title: '5. Actual Contracts & Team Roster', badge: 'Seeded Samples', items: ['Real Dehradun calling team names, phones & shift timings for round-robin', 'Your contracted B2B hotel rates per 3-Star / 4-Star / Luxury tier (optional)', 'Exact peak blackout/Christmas surcharge % & cab vendor tariff card'] },
+      { title: '6. Hosting, DB & Ads Tracking', badge: 'PG DDL Ready', items: ['Production PostgreSQL URL (Neon / Supabase / RDS) + domain DNS access', 'Google Ads webhook key, Meta App Secret, GA4 / Meta Pixel IDs', 'Cloud object storage (optional) for long-term archival of PDF vouchers'] },
+    ];
+
+    const inr = n => new Intl.NumberFormat('en-IN', { style: 'currency', currency: 'INR', maximumFractionDigits: 0 }).format(Math.round(n));
+    let brandName = 'DoonPeak Journeys';
+    let domainName = 'doonpeak.in';
+    let activeDest = 'All';
+    let activeSearchTab = 'packages';
+    let activePkg = null;
+    let activeTier = '4-Star';
+    let pendingLossId = null;
+
+    function toast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.remove('hidden');
+      setTimeout(() => el.classList.add('hidden'), 3200);
+    }
+
+    function applyBrand() {
+      document.getElementById('header-brand-name').textContent = brandName;
+      document.getElementById('header-domain').textContent = domainName;
+      document.getElementById('brand-mark').textContent = (brandName.trim()[0] || 'D').toUpperCase();
+      document.querySelectorAll('.dyn-brand').forEach(el => el.textContent = brandName);
+    }
+    document.getElementById('input-brand').addEventListener('input', e => { brandName = e.target.value || 'Your Brand'; applyBrand(); });
+    document.getElementById('input-domain').addEventListener('input', e => { domainName = e.target.value || 'yourdomain.in'; applyBrand(); });
+
+    // Top view switching
+    function setView(view) {
+      ['storefront', 'crm', 'launch'].forEach(v => {
+        document.getElementById('view-' + v).classList.toggle('hidden', v !== view);
+      });
+      document.querySelectorAll('.view-tab').forEach(btn => {
+        const active = btn.dataset.view === view;
+        btn.style.background = active ? 'var(--primary)' : 'transparent';
+        btn.style.color = active ? 'var(--primary-foreground)' : 'var(--foreground)';
+      });
+      if (view === 'crm') renderCRM();
+    }
+    document.querySelectorAll('.view-tab').forEach(b => b.addEventListener('click', () => setView(b.dataset.view)));
+
+    // Search tabs & 4 dedicated forms
+    let fltTrip = 'one-way';
+    let cabTrip = 'round-trip';
+    function togglePill(onBtn, offBtn) {
+      onBtn.style.background = 'var(--primary)';
+      onBtn.style.color = 'var(--primary-foreground)';
+      offBtn.style.background = 'transparent';
+      offBtn.style.color = 'var(--foreground)';
+    }
+    document.getElementById('pf-ow').addEventListener('click', () => {
+      fltTrip = 'one-way';
+      const r = document.getElementById('pf-ret'); r.disabled = true; r.classList.add('opacity-50');
+      togglePill(document.getElementById('pf-ow'), document.getElementById('pf-rt'));
+    });
+    document.getElementById('pf-rt').addEventListener('click', () => {
+      fltTrip = 'round-trip';
+      const r = document.getElementById('pf-ret'); r.disabled = false; r.classList.remove('opacity-50');
+      togglePill(document.getElementById('pf-rt'), document.getElementById('pf-ow'));
+    });
+    document.getElementById('pc-ow').addEventListener('click', () => {
+      cabTrip = 'one-way';
+      const r = document.getElementById('pc-ret'); r.disabled = true; r.classList.add('opacity-50');
+      togglePill(document.getElementById('pc-ow'), document.getElementById('pc-rt'));
+    });
+    document.getElementById('pc-rt').addEventListener('click', () => {
+      cabTrip = 'round-trip';
+      const r = document.getElementById('pc-ret'); r.disabled = false; r.classList.remove('opacity-50');
+      togglePill(document.getElementById('pc-rt'), document.getElementById('pc-ow'));
+    });
+
+    function setSearchTab(t) {
+      activeSearchTab = t;
+      document.querySelectorAll('.search-tab').forEach(btn => {
+        const active = btn.dataset.search === t;
+        btn.style.background = active ? 'var(--primary)' : 'transparent';
+        btn.style.color = active ? 'var(--primary-foreground)' : 'var(--foreground)';
+      });
+      ['packages', 'flights', 'hotels', 'cabs'].forEach(k => {
+        document.getElementById('form-' + k).classList.toggle('hidden', k !== t);
+      });
+      document.getElementById('search-results').classList.add('hidden');
+    }
+    document.querySelectorAll('.search-tab').forEach(b => b.addEventListener('click', () => setSearchTab(b.dataset.search)));
+
+    function runInventorySearch() {
+      const box = document.getElementById('search-results');
+      if (activeSearchTab === 'packages') {
+        activeDest = document.getElementById('search-dest').value;
+        renderFilters();
+        renderPackages();
+        box.classList.add('hidden');
+        document.getElementById('pkg-grid').scrollIntoView({ behavior: 'smooth' });
+        return;
+      }
+      let rows = [];
+      if (activeSearchTab === 'flights') {
+        const from = document.getElementById('pf-from').value;
+        const to = document.getElementById('pf-to').value;
+        const cabin = document.getElementById('pf-cabin').value;
+        const a = Number(document.getElementById('pf-a').value);
+        const c = Number(document.getElementById('pf-c').value);
+        const inf = Number(document.getElementById('pf-i').value);
+        if (from === to) { toast('Origin and destination airports must be different.'); return; }
+        const cm = cabin === 'Business' ? 2.8 : cabin === 'Premium Economy' ? 1.55 : 1;
+        const tm = fltTrip === 'round-trip' ? 1.85 : 1;
+        const calc = b => Math.round((b * cm * tm * (a + c * 0.8) + inf * 1500 * tm) * 1.12);
+        rows = [
+          { type: 'FLIGHT', t: `IndiGo · 6E-2134 (${from} 06:40 → ${to} 07:40)`, s: `${cabin} · ${fltTrip} · ${a}A ${c}C ${inf}I · Incl. taxes`, p: calc(3450) },
+          { type: 'FLIGHT', t: `Air India · AI-461 (${from} 09:15 → ${to} 10:20)`, s: `${cabin} · ${fltTrip} · ${a}A ${c}C ${inf}I · Incl. taxes`, p: calc(4290) },
+          { type: 'FLIGHT', t: `Air India Express · IX-1082 (${from} 12:50 → ${to} 13:55)`, s: `${cabin} · ${fltTrip} · ${a}A ${c}C ${inf}I · Incl. taxes`, p: calc(3180) },
+        ];
+      } else if (activeSearchTab === 'hotels') {
+        const city = document.getElementById('ph-city').value;
+        const cin = document.getElementById('ph-in').value;
+        const cout = document.getElementById('ph-out').value;
+        const tier = document.getElementById('ph-tier').value;
+        const rooms = Number(document.getElementById('ph-r').value);
+        const nights = Math.max(1, Math.round((Date.parse(cout) - Date.parse(cin)) / 86400000) || 1);
+        const all = [
+          { tier: 'Luxury', t: `${city} Grand Sanctuary (5★ Luxury)`, s: `Heated Fireplace Villa · ${nights}N · ${rooms} Rm · Incl. 18% GST`, p: Math.round(18500 * nights * rooms * 1.18) },
+          { tier: '4-Star', t: `The Cedar Ridge Manor, ${city} (4★)`, s: `Balcony Alpine Suite · ${nights}N · ${rooms} Rm · Incl. 18% GST`, p: Math.round(9200 * nights * rooms * 1.18) },
+          { tier: '3-Star', t: `${city} Deodar Boutique Lodge (3★)`, s: `Warm Timber Deluxe · ${nights}N · ${rooms} Rm · Incl. 12% GST`, p: Math.round(5400 * nights * rooms * 1.12) },
+        ];
+        rows = (tier === 'All' ? all : all.filter(x => x.tier === tier)).map(x => ({ type: 'HOTEL', ...x }));
+      } else {
+        const from = document.getElementById('pc-from').value;
+        const to = document.getElementById('pc-to').value;
+        const time = document.getElementById('pc-time').value;
+        const tm = cabTrip === 'round-trip' ? 1.8 : 1;
+        rows = [
+          { type: 'CAB', t: `Toyota Innova Crysta (${from} ${cabTrip === 'round-trip' ? '⇄' : '→'} ${to})`, s: `${time} IST · 6 seats · Snow chains · Incl. 5% GST`, p: Math.round(8900 * tm * 1.05) },
+          { type: 'CAB', t: `Toyota Fortuner 4x4 (${from} ${cabTrip === 'round-trip' ? '⇄' : '→'} ${to})`, s: `${time} IST · 6 seats · Snow expedition · Incl. 5% GST`, p: Math.round(14800 * tm * 1.05) },
+          { type: 'CAB', t: `Force Urbania 12-Seater (${from} ${cabTrip === 'round-trip' ? '⇄' : '→'} ${to})`, s: `${time} IST · Group luxury coach · Incl. 5% GST`, p: Math.round(19500 * tm * 1.05) },
+        ];
+      }
+      box.innerHTML = rows.map((r, idx) => `
+        <div class="flex flex-wrap items-center justify-between gap-2 p-2.5 rounded-lg border border-[var(--border)] bg-[var(--card)] text-xs">
+          <div class="min-w-0 flex-1"><div class="font-semibold">${r.t}</div><div class="text-[var(--muted-foreground)]">${r.s}</div></div>
+          <div class="flex items-center gap-2 shrink-0">
+            <div class="font-bold text-sm">${inr(r.p)}</div>
+            <button type="button" data-idx="${idx}" data-mode="quote" class="inv-act px-2.5 py-1 rounded border border-[var(--border)] font-semibold cursor-pointer" style="background:var(--success);color:#fff;">Quote</button>
+            <button type="button" data-idx="${idx}" data-mode="book" class="inv-act px-2.5 py-1 rounded font-semibold cursor-pointer" style="background:var(--primary);color:var(--primary-foreground);">Book</button>
+          </div>
+        </div>
+      `).join('');
+      box.querySelectorAll('.inv-act').forEach(btn => btn.addEventListener('click', () => {
+        const r = rows[Number(btn.dataset.idx)];
+        const isBook = btn.dataset.mode === 'book';
+        const agent = AGENTS[rrIdx % AGENTS.length].name; rrIdx++;
+        const ref = 'DP26' + Math.floor(100000 + Math.random() * 900000);
+        LEADS.unshift({
+          id: 'l' + Date.now(), name: `${r.type} Guest`, phone: '+9198' + Math.floor(10000000 + Math.random() * 89999999),
+          pkg: r.t, tier: '4-Star', amt: r.p, stage: isBook ? 'Confirmed' : 'WhatsApp Itinerary Sent',
+          intent: 'Flight/Hotel Quote', utm: 'preview / search_form', agent, dup: 0, slaAck: false,
+        });
+        if (isBook) {
+          BOOKINGS.unshift({ ref, name: `${r.type} Guest`, pkg: r.t, paid: r.p, total: r.p, status: 'confirmed' });
+          WA_LOGS.unshift({ dir: 'OUT', phone: LEADS[0].phone, tpl: 'booking_confirmed_voucher', text: `${brandName}: ${r.type} booking ${ref} confirmed (${inr(r.p)})!` });
+          toast(`Booked ${r.type} (${ref}) & synced to CRM!`);
+        } else {
+          WA_LOGS.unshift({ dir: 'OUT', phone: LEADS[0].phone, tpl: 'instant_itinerary_reply_0s', text: `${brandName}: ${r.type} quote ${inr(r.p)} for ${r.t}. Agent ${agent} calling in 5m.` });
+          toast(`WhatsApp ${r.type} quote sent & logged in CRM (${agent})!`);
+        }
+        document.getElementById('crm-badge').textContent = LEADS.length;
+      }));
+      box.classList.remove('hidden');
+    }
+    document.querySelectorAll('.btn-search-go').forEach(b => b.addEventListener('click', runInventorySearch));
+
+    // Destination Filters
+    const DESTS = ['All', 'Auli', 'Chopta-Tungnath', 'Mussoorie-Dhanaulti', 'Nainital-Bhimtal', 'Rishikesh-Shivpuri', 'Munsiyari'];
+    function renderFilters() {
+      document.getElementById('dest-filters').innerHTML = DESTS.map(d => {
+        const act = d === activeDest;
+        return `<button type="button" data-dest="${d}" class="px-3 py-1 rounded-full text-xs font-semibold border border-[var(--border)] cursor-pointer" style="${act ? 'background:var(--primary);color:var(--primary-foreground);' : 'background:var(--card);'}">${d}</button>`;
+      }).join('');
+      document.querySelectorAll('#dest-filters button').forEach(b => b.addEventListener('click', () => { activeDest = b.dataset.dest; renderFilters(); renderPackages(); }));
+    }
+
+    function renderPackages() {
+      const list = activeDest === 'All' ? PACKAGES : PACKAGES.filter(p => p.dest === activeDest);
+      document.getElementById('pkg-count').textContent = list.length;
+      document.getElementById('pkg-grid').innerHTML = list.map((p, idx) => `
+        <article class="rounded-xl border border-[var(--border)] bg-[var(--card)] overflow-hidden flex flex-col">
+          <div class="relative h-28 flex items-end justify-between p-3 border-b border-[var(--border)]" style="background: linear-gradient(135deg, var(--background), var(--card));">
+            <svg viewBox="0 0 320 90" preserveAspectRatio="none" class="absolute inset-0 w-full h-full opacity-25 pointer-events-none" aria-hidden="true">
+              <path d="M0 90 L0 ${62 - (idx % 3)*6} L${70 + (idx % 4)*10} ${22 + (idx % 3)*8} L150 55 L230 ${14 + (idx % 4)*7} L320 50 L320 90 Z" fill="var(--primary)" />
+            </svg>
+            <span class="relative px-2 py-0.5 rounded text-xs font-semibold border border-[var(--border)] bg-[var(--card)]">${p.nd}</span>
+            <span class="relative px-2 py-0.5 rounded text-xs font-semibold border border-[var(--border)] bg-[var(--card)]">${p.snow}% snow</span>
+          </div>
+          <div class="p-4 flex-1 flex flex-col gap-2">
+            <div class="flex justify-between text-xs text-[var(--muted-foreground)] font-medium">
+              <span>${p.dest} · ${p.alt.toLocaleString('en-IN')} ft</span>
+              <span>★ ${p.rating.toFixed(1)} (${p.reviews})</span>
+            </div>
+            <h3 class="font-bold text-sm leading-snug">${p.title}</h3>
+            <p class="text-xs text-[var(--muted-foreground)] flex-1">${p.sub}</p>
+            <div class="pt-3 mt-1 border-t border-[var(--border)] flex items-end justify-between gap-2">
+              <div>
+                <div class="text-xs text-[var(--muted-foreground)]">From (excl. 5% GST)</div>
+                <div class="text-base font-bold">${inr(p.t3)}<span class="text-xs font-normal text-[var(--muted-foreground)]">/adult</span></div>
+              </div>
+              <button type="button" data-pkg="${p.id}" class="open-pkg px-3 py-1.5 rounded-md text-xs font-bold cursor-pointer" style="background: var(--primary); color: var(--primary-foreground);">
+                Customize
+              </button>
+            </div>
+          </div>
+        </article>
+      `).join('');
+      document.querySelectorAll('.open-pkg').forEach(b => b.addEventListener('click', () => openPkg(b.dataset.pkg)));
+    }
+
+    function openPkg(id) {
+      activePkg = PACKAGES.find(p => p.id === id);
+      activeTier = '4-Star';
+      document.getElementById('m-meta').textContent = `${activePkg.dest} · ${activePkg.nd} · ${activePkg.alt.toLocaleString('en-IN')} ft`;
+      document.getElementById('m-title').textContent = activePkg.title;
+      document.getElementById('m-sub').textContent = activePkg.sub;
+      document.getElementById('m-feedback').classList.add('hidden');
+      document.getElementById('m-itin').innerHTML = activePkg.days.map((d, i) => `<div><strong>Day ${i + 1}:</strong> ${d}</div>`).join('');
+      renderCalc();
+      document.getElementById('pkg-modal').classList.remove('hidden');
+    }
+
+    function calcQuote() {
+      const date = document.getElementById('c-date').value || '2027-01-18';
+      const adults = Number(document.getElementById('c-adults').value);
+      const children = Number(document.getElementById('c-children').value);
+      const cab = Number(document.getElementById('c-cab').value);
+      const rate = activeTier === '3-Star' ? activePkg.t3 : activeTier === '4-Star' ? activePkg.t4 : activePkg.lux;
+      const childRate = Math.round(rate * 0.6);
+      const base = adults * rate + children * childRate;
+      const mmdd = date.slice(5);
+      let surPct = 0, surLabel = '';
+      if (mmdd >= '12-20' || mmdd <= '01-05') { surPct = 22; surLabel = 'Peak New Year Snow'; }
+      else if (mmdd >= '01-23' && mmdd <= '01-28') { surPct = 14; surLabel = 'Republic Day Weekend'; }
+      else if (mmdd >= '02-01' && mmdd <= '02-22') { surPct = 8; surLabel = 'Peak Feb Powder'; }
+      const sur = Math.round(((base + cab) * surPct) / 100);
+      const sub = base + cab + sur;
+      const gst = Math.round(sub * 0.05);
+      const total = sub + gst;
+      const token = Math.max(5000, Math.round((total * 0.25) / 100) * 100);
+      return { adults, children, cab, surPct, surLabel, sur, base, gst, total, token, date };
+    }
+
+    function renderCalc() {
+      if (!activePkg) return;
+      document.getElementById('c-tiers').innerHTML = [
+        ['3-Star', activePkg.t3],
+        ['4-Star', activePkg.t4],
+        ['Luxury', activePkg.lux],
+      ].map(([t, p]) => `
+        <button type="button" data-tier="${t}" class="tier-pick px-2 py-2 rounded border border-[var(--border)] cursor-pointer text-center" style="${activeTier === t ? 'background:var(--primary);color:var(--primary-foreground);font-weight:700;' : 'background:var(--card);'}">
+          <div>${t}</div><div class="opacity-80">${inr(p)}</div>
+        </button>
+      `).join('');
+      document.querySelectorAll('.tier-pick').forEach(b => b.addEventListener('click', () => { activeTier = b.dataset.tier; renderCalc(); }));
+      const q = calcQuote();
+      document.getElementById('c-breakdown').innerHTML = `
+        <div class="flex justify-between"><span>Base (${q.adults}A${q.children ? ` + ${q.children}C` : ''}, ${activeTier})</span><strong>${inr(q.base)}</strong></div>
+        ${q.cab ? `<div class="flex justify-between"><span>Cab Transfer Add-on</span><strong>${inr(q.cab)}</strong></div>` : ''}
+        ${q.sur ? `<div class="flex justify-between" style="color:var(--warning);"><span>${q.surLabel} (+${q.surPct}%)</span><strong>${inr(q.sur)}</strong></div>` : ''}
+        <div class="flex justify-between text-[var(--muted-foreground)]"><span>CGST (2.5%) + SGST (2.5%)</span><span>${inr(q.gst)}</span></div>
+        <div class="flex justify-between text-sm font-bold border-t border-[var(--border)] pt-2 mt-1"><span>Grand Total (Incl. GST)</span><span>${inr(q.total)}</span></div>
+        <div class="font-semibold" style="color:var(--success);">Lock today with 25% token: ${inr(q.token)}</div>
+      `;
+    }
+    ['c-date', 'c-adults', 'c-children', 'c-cab'].forEach(id => document.getElementById(id).addEventListener('change', renderCalc));
+    document.getElementById('m-close').addEventListener('click', () => document.getElementById('pkg-modal').classList.add('hidden'));
+
+    function upsertPreviewLead(isBooking) {
+      const name = document.getElementById('lead-name').value.trim() || 'Guest Traveler';
+      const raw = (document.getElementById('lead-phone').value.replace(/\D/g, '') || '9812345678').slice(-10);
+      const phone = '+91' + raw;
+      const q = calcQuote();
+      let existing = LEADS.find(l => l.phone === phone);
+      if (existing) {
+        existing.dup += 1;
+        existing.amt = q.total;
+        existing.tier = activeTier;
+        existing.pkg = activePkg.title;
+        if (isBooking) existing.stage = 'Token Paid';
+        else if (existing.stage === 'New Lead') existing.stage = 'WhatsApp Itinerary Sent';
+      } else {
+        const agent = AGENTS[rrIdx % AGENTS.length].name;
+        rrIdx += 1;
+        existing = {
+          id: 'l' + Date.now(), name, phone, pkg: activePkg.title, tier: activeTier, amt: q.total,
+          stage: isBooking ? 'Token Paid' : 'WhatsApp Itinerary Sent', intent: 'Hot',
+          utm: 'google / preview_sim', agent, dup: 0, slaAck: false,
+        };
+        LEADS.unshift(existing);
+      }
+      if (isBooking) {
+        const ref = 'DP26' + Math.floor(100000 + Math.random() * 900000);
+        BOOKINGS.unshift({ ref, name, pkg: activePkg.title, paid: q.token, total: q.total, status: 'confirmed' });
+        WA_LOGS.unshift({ dir: 'OUT', phone, tpl: 'booking_confirmed_voucher', text: `${brandName}: Booking ${ref} confirmed! Paid ${inr(q.token)}. Voucher ready at https://${domainName}/v/${ref}.pdf` });
+        return { ref, agent: existing.agent, phone, q, dup: existing.dup };
+      } else {
+        WA_LOGS.unshift({ dir: 'OUT', phone, tpl: 'instant_itinerary_reply_0s', text: `${brandName}: Namaste ${name.split(' ')[0]}! Quote ${inr(q.total)} for ${activePkg.title}. Brochure: https://${domainName}/brochure.pdf. Agent ${existing.agent} calling in 5m.` });
+        return { agent: existing.agent, phone, q, dup: existing.dup };
+      }
+    }
+
+    document.getElementById('btn-wa-sim').addEventListener('click', () => {
+      const res = upsertPreviewLead(false);
+      document.getElementById('crm-badge').textContent = LEADS.length;
+      const fb = document.getElementById('m-feedback');
+      fb.innerHTML = `<strong style="color:var(--success);">0s WhatsApp Quote Simulated!</strong> ${res.dup ? `(Merged +91 repeat lead — ${res.dup} dup merged.)` : ''} Assigned to <strong>${res.agent}</strong> (5-min SLA). Open the <strong>Travel CRM &amp; WhatsApp</strong> tab to inspect!`;
+      fb.classList.remove('hidden');
+      toast(`WhatsApp quote sent to ${res.phone} · Assigned ${res.agent}`);
+    });
+
+    document.getElementById('btn-pay-sim').addEventListener('click', () => {
+      const res = upsertPreviewLead(true);
+      document.getElementById('crm-badge').textContent = LEADS.length;
+      const fb = document.getElementById('m-feedback');
+      fb.innerHTML = `<strong style="color:var(--success);">Razorpay Test Booking Confirmed (${res.ref})!</strong> Token ${inr(res.q.token)} verified · CRM stage moved to <strong>Token Paid</strong> · Voucher queued for WhatsApp.`;
+      fb.classList.remove('hidden');
+      toast(`Booking ${res.ref} confirmed & synced to CRM!`);
+    });
+
+    // CRM Render
+    function renderCRM() {
+      const pending = LEADS.filter(l => !l.slaAck && !['Confirmed', 'Lost'].includes(l.stage));
+      document.getElementById('sla-banner').classList.toggle('hidden', pending.length === 0);
+      if (pending.length) {
+        document.getElementById('sla-text').innerHTML = `${pending.length} lead(s) awaiting call · Latest: <strong>${pending[0].name}</strong> (${pending[0].phone}) → <strong>${pending[0].agent}</strong>`;
+        document.getElementById('btn-ack-sla').onclick = () => { pending[0].slaAck = true; toast(`SLA acknowledged for ${pending[0].name}`); renderCRM(); };
+      }
+
+      const pipelineVal = LEADS.filter(l => l.stage !== 'Lost').reduce((a, b) => a + b.amt, 0);
+      const won = LEADS.filter(l => l.stage === 'Token Paid' || l.stage === 'Confirmed').length;
+      document.getElementById('kpi-value').textContent = inr(pipelineVal);
+      document.getElementById('kpi-leads').textContent = LEADS.length;
+      document.getElementById('kpi-won').textContent = won;
+      document.getElementById('kpi-wa').textContent = WA_LOGS.length;
+      document.getElementById('crm-badge').textContent = LEADS.length;
+
+      document.getElementById('agent-grid').innerHTML = AGENTS.map(a => {
+        const act = LEADS.filter(l => l.agent === a.name && !['Confirmed', 'Lost'].includes(l.stage)).length;
+        const w = LEADS.filter(l => l.agent === a.name && l.stage === 'Confirmed').length;
+        return `<div class="rounded-lg border border-[var(--border)] bg-[var(--card)] p-3 flex justify-between items-center text-xs">
+          <div><div class="font-bold">${a.name}</div><div class="text-[var(--muted-foreground)]">${a.shift} · ${a.langs}</div></div>
+          <div class="text-right"><div class="font-bold">${act} active</div><div style="color:var(--success);">${w} won</div></div>
+        </div>`;
+      }).join('');
+
+      document.getElementById('kanban-board').innerHTML = STAGES.map(st => {
+        const cards = LEADS.filter(l => l.stage === st);
+        return `<div class="w-60 shrink-0 rounded-xl border border-[var(--border)] bg-[var(--card)] p-2.5 space-y-2">
+          <div class="flex justify-between items-center text-xs font-bold px-1"><span>${st}</span><span class="px-1.5 py-0.5 rounded-full border border-[var(--border)] text-[var(--muted-foreground)]">${cards.length}</span></div>
+          ${cards.map(l => `
+            <div class="rounded-lg border border-[var(--border)] bg-[var(--background)] p-2.5 space-y-1.5 text-xs">
+              <div class="flex justify-between gap-1 font-bold"><span>${l.name}</span><span style="color:var(--success);">${inr(l.amt)}</span></div>
+              <div class="text-[var(--muted-foreground)] truncate">${l.pkg}</div>
+              <div class="flex flex-wrap gap-1">
+                <span class="px-1.5 py-0.5 rounded border border-[var(--border)] bg-[var(--card)]">${l.intent}</span>
+                <span class="px-1.5 py-0.5 rounded border border-[var(--border)] text-[var(--muted-foreground)]">${l.utm}</span>
+                ${l.dup ? `<span class="px-1.5 py-0.5 rounded border border-[var(--border)]" style="color:var(--warning);">${l.dup} dup</span>` : ''}
+              </div>
+              ${l.lossReason ? `<div style="color:var(--error);">Reason: ${l.lossReason}</div>` : ''}
+              <select data-lid="${l.id}" class="stage-sel w-full px-2 py-1 rounded border border-[var(--border)] bg-[var(--card)] text-[var(--foreground)] text-xs">
+                ${STAGES.map(opt => `<option value="${opt}" ${opt === l.stage ? 'selected' : ''}>${opt}</option>`).join('')}
+              </select>
+            </div>
+          `).join('')}
+        </div>`;
+      }).join('');
+
+      document.querySelectorAll('.stage-sel').forEach(sel => sel.addEventListener('change', e => {
+        const lid = e.target.dataset.lid;
+        const target = e.target.value;
+        if (target === 'Lost') {
+          pendingLossId = lid;
+          document.getElementById('loss-input').value = '';
+          document.getElementById('loss-modal').classList.remove('hidden');
+          renderCRM();
+        } else {
+          const lead = LEADS.find(x => x.id === lid);
+          lead.stage = target;
+          lead.lossReason = null;
+          toast(`Moved ${lead.name} → ${target}`);
+          renderCRM();
+        }
+      }));
+
+      document.getElementById('wa-log-list').innerHTML = WA_LOGS.slice(0, 6).map(m => `
+        <div class="p-2.5 rounded-lg border border-[var(--border)] bg-[var(--background)]">
+          <div class="font-semibold">${m.dir} · ${m.phone} <span class="text-[var(--muted-foreground)] font-mono">(${m.tpl})</span></div>
+          <div class="text-[var(--muted-foreground)] mt-0.5">${m.text}</div>
+        </div>
+      `).join('');
+
+      document.getElementById('booking-list').innerHTML = BOOKINGS.map(b => `
+        <div class="p-2.5 rounded-lg border border-[var(--border)] bg-[var(--background)] flex justify-between gap-2">
+          <div><div class="font-bold font-mono">${b.ref} · ${b.name}</div><div class="text-[var(--muted-foreground)]">${b.pkg}</div></div>
+          <div class="text-right"><div class="font-bold" style="color:var(--success);">${inr(b.paid)} paid</div><div class="text-[var(--muted-foreground)]">of ${inr(b.total)}</div></div>
+        </div>
+      `).join('');
+    }
+
+    document.getElementById('loss-cancel').addEventListener('click', () => { pendingLossId = null; document.getElementById('loss-modal').classList.add('hidden'); });
+    document.getElementById('loss-confirm').addEventListener('click', () => {
+      const reason = document.getElementById('loss-input').value.trim();
+      if (reason.length < 3) { toast('Please enter a loss reason (min 3 characters).'); return; }
+      const lead = LEADS.find(x => x.id === pendingLossId);
+      if (lead) { lead.stage = 'Lost'; lead.lossReason = reason; toast(`${lead.name} marked Lost`); }
+      pendingLossId = null;
+      document.getElementById('loss-modal').classList.add('hidden');
+      renderCRM();
+    });
+
+    // Checklist render
+    document.getElementById('checklist-grid').innerHTML = CHECKLIST.map(c => `
+      <div class="rounded-xl border border-[var(--border)] bg-[var(--card)] p-4 space-y-2">
+        <div class="flex items-center justify-between gap-2">
+          <h3 class="font-bold text-sm">${c.title}</h3>
+          <span class="px-2 py-0.5 rounded-full border border-[var(--border)] text-xs text-[var(--muted-foreground)]">${c.badge}</span>
+        </div>
+        <ul class="space-y-1.5 text-[var(--muted-foreground)]">
+          ${c.items.map(i => `<li>• ${i}</li>`).join('')}
+        </ul>
+      </div>
+    `).join('');
+
+    // Init
+    applyBrand();
+    setView('storefront');
+    setSearchTab('packages');
+    renderFilters();
+    renderPackages();
+  </script>
+</body>
+</html>

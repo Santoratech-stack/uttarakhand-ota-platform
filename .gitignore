@@ -1,0 +1,22 @@
+# Dependencies
+node_modules/
+.vite-cache/
+
+# Environment & Secrets
+.env
+.env.local
+.env.*.local
+
+# Build Outputs
+dist/
+apps/*/dist/
+
+# Runtime Database & Generated Customer PDFs
+data/*.sqlite
+data/*.sqlite-wal
+data/*.sqlite-shm
+data/generated/
+
+# OS & Logs
+.DS_Store
+*.log

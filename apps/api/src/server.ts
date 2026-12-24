@@ -6,6 +6,7 @@ import cors from 'cors';
 import {
   CreateLeadSchema,
   CreateOrderSchema,
+  CreateSubscriberSchema,
   UpdateLeadStageSchema,
   VerifyPaymentSchema,
   calculatePackageQuote,
@@ -128,6 +129,80 @@ app.get('/api/packages/:slug/brochure.pdf', async (req, res) => {
 app.get('/api/reviews', (_req, res) => {
   const reviews = db.prepare('SELECT * FROM reviews ORDER BY rating DESC, created_at DESC').all();
   res.json({ reviews });
+});
+
+// ---------- Early-Bird Deal Alerts Subscribe ----------
+app.post('/api/subscribers', async (req, res) => {
+  const parsed = CreateSubscriberSchema.safeParse(req.body);
+  if (!parsed.success) {
+    return res.status(400).json({ error: parsed.error.issues[0]?.message || 'Invalid subscription details.' });
+  }
+  const { channel, contact, regionPreference, fullName, attribution } = parsed.data;
+  const contactNormalized =
+    channel === 'whatsapp' ? normalizeIndianPhone(contact) : contact.trim().toLowerCase();
+
+  const existing = db
+    .prepare('SELECT id FROM subscribers WHERE contact_normalized = ?')
+    .get(contactNormalized) as { id: string } | undefined;
+
+  if (existing) {
+    db.prepare(`
+      UPDATE subscribers SET
+        region_preference = ?,
+        full_name = COALESCE(NULLIF(?, ''), full_name),
+        status = 'active',
+        utm_source = COALESCE(?, utm_source),
+        utm_campaign = COALESCE(?, utm_campaign),
+        updated_at = datetime('now')
+      WHERE id = ?
+    `).run(
+      regionPreference,
+      fullName || '',
+      attribution?.utm_source ?? null,
+      attribution?.utm_campaign ?? null,
+      existing.id,
+    );
+    return res.json({
+      ok: true,
+      alreadySubscribed: true,
+      subscriberId: existing.id,
+      channel,
+      contactNormalized,
+      regionPreference,
+    });
+  }
+
+  const subId = `sub_${crypto.randomBytes(6).toString('hex')}`;
+  db.prepare(`
+    INSERT INTO subscribers (id, channel, contact_normalized, full_name, region_preference, utm_source, utm_campaign)
+    VALUES (?, ?, ?, ?, ?, ?, ?)
+  `).run(
+    subId,
+    channel,
+    contactNormalized,
+    fullName || null,
+    regionPreference,
+    attribution?.utm_source ?? null,
+    attribution?.utm_campaign ?? null,
+  );
+
+  if (channel === 'whatsapp') {
+    await dispatchWhatsAppMessage({
+      phoneNormalized: contactNormalized,
+      templateName: 'deal_alerts_welcome',
+      body: `Welcome to Early-Bird Deal Alerts from *DoonPeak Journeys*! You'll get priority drops for *${regionPreference}* (snowfall alerts, long-weekend suites & visa-free global fares). Reply STOP anytime.`,
+      meta: { trigger: 'subscribe_welcome', regionPreference },
+    });
+  }
+
+  return res.status(201).json({
+    ok: true,
+    alreadySubscribed: false,
+    subscriberId: subId,
+    channel,
+    contactNormalized,
+    regionPreference,
+  });
 });
 
 // ---------- Dynamic Price Calculator ----------
@@ -767,9 +842,17 @@ app.get('/api/crm/overview', (_req, res) => {
     totalWhatsappMessages: (db.prepare(`SELECT COUNT(*) as c FROM whatsapp_messages`).get() as { c: number }).c,
     totalBookings: (db.prepare(`SELECT COUNT(*) as c FROM bookings`).get() as { c: number }).c,
     totalDrips: (db.prepare(`SELECT COUNT(*) as c FROM drip_jobs`).get() as { c: number }).c,
+    totalSubscribers: (db.prepare(`SELECT COUNT(*) as c FROM subscribers`).get() as { c: number }).c,
   };
 
   res.json({ agents, stageCounts, recentBookings, dripJobs, whatsappLogs, utmStats, counts });
+});
+
+app.get('/api/crm/subscribers', (_req, res) => {
+  const subscribers = db
+    .prepare(`SELECT * FROM subscribers ORDER BY updated_at DESC, created_at DESC LIMIT 200`)
+    .all();
+  res.json({ subscribers });
 });
 
 app.get('/api/crm/leads', (_req, res) => {

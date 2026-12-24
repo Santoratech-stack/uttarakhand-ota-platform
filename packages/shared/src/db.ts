@@ -195,6 +195,19 @@ function initSchema(db: DatabaseSync): void {
       verified      INTEGER NOT NULL DEFAULT 1,
       created_at    TEXT NOT NULL DEFAULT (datetime('now'))
     );
+
+    CREATE TABLE IF NOT EXISTS subscribers (
+      id                 TEXT PRIMARY KEY,
+      channel            TEXT NOT NULL,
+      contact_normalized TEXT NOT NULL UNIQUE,
+      full_name          TEXT,
+      region_preference  TEXT NOT NULL DEFAULT 'All Deals',
+      status             TEXT NOT NULL DEFAULT 'active',
+      utm_source         TEXT,
+      utm_campaign       TEXT,
+      created_at         TEXT NOT NULL DEFAULT (datetime('now')),
+      updated_at         TEXT NOT NULL DEFAULT (datetime('now'))
+    );
   `);
 }
 

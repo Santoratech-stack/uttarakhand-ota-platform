@@ -335,6 +335,40 @@
     </div>
   </section>
 
+  <!-- Early-Bird Deal Alerts Subscribe -->
+  <section id="deal-alerts" class="border-t border-[#e8e2d8]" style="background: var(--stone);">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-12">
+      <div class="rounded-2xl p-6 sm:p-9 grid grid-cols-1 lg:grid-cols-2 gap-6 items-center text-white" style="background: var(--obsidian);">
+        <div class="space-y-2">
+          <div class="text-xs uppercase tracking-[0.2em] font-semibold" style="color: var(--gold-light);">Early-Bird Snow &amp; Global Deal Alerts</div>
+          <h3 class="font-serif-disp text-3xl font-semibold leading-tight">Get Secret Winter &amp; Visa-Free Fare Drops First</h3>
+          <p class="text-xs sm:text-sm text-white/75 max-w-md">One crisp weekly alert — fresh Uttarakhand snowfall windows, long-weekend suites, and curated India, Southeast Asia &amp; Middle East deals. Unsubscribe anytime.</p>
+        </div>
+        <form id="sub-form" class="space-y-3">
+          <div class="flex flex-wrap gap-2 text-xs">
+            <button type="button" id="sub-wa-btn" class="px-3 py-1.5 rounded-full font-semibold border cursor-pointer" style="border-color: var(--gold-light); color: var(--gold-light); background: rgba(198,138,62,0.2);">WhatsApp Alerts</button>
+            <button type="button" id="sub-em-btn" class="px-3 py-1.5 rounded-full font-semibold border border-white/25 text-white/75 cursor-pointer">Email Digest</button>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-[1fr_auto] gap-2.5">
+            <select id="sub-pref" class="dark-input px-3 py-2.5 rounded-lg text-sm">
+              <option>All Deals</option>
+              <option>Uttarakhand Snow</option>
+              <option>Domestic India</option>
+              <option>Southeast Asia</option>
+              <option>Middle East</option>
+            </select>
+            <div class="hidden sm:block"></div>
+          </div>
+          <div class="flex flex-col sm:flex-row gap-2.5">
+            <input id="sub-input" type="tel" required placeholder="+91 98112 23344" class="dark-input flex-1 px-3.5 py-2.5 rounded-lg text-sm" />
+            <button type="submit" class="gold-btn px-6 py-2.5 rounded-lg text-sm font-bold cursor-pointer shrink-0">Notify Me</button>
+          </div>
+          <div id="sub-ok" class="hidden rounded-lg p-3 text-xs bg-[#e6f2ef] text-[#144a42] font-semibold"></div>
+        </form>
+      </div>
+    </div>
+  </section>
+
   <!-- Clean Footer -->
   <footer class="bg-[#091521] text-white/70 border-t border-white/10">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 py-12 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 text-sm">
@@ -597,6 +631,36 @@
       const msg = document.getElementById('cb-msg');
       msg.textContent = `Thank you, ${document.getElementById('cb-name').value}! Our specialist desk will message you on WhatsApp and call within 5 minutes.`;
       msg.classList.remove('hidden');
+      e.target.reset();
+    });
+
+    let subMode = 'whatsapp';
+    document.getElementById('sub-wa-btn').onclick = () => {
+      subMode = 'whatsapp';
+      const inp = document.getElementById('sub-input'); inp.type = 'tel'; inp.placeholder = '+91 98112 23344'; inp.value = '';
+      togglePair(document.getElementById('sub-wa-btn'), document.getElementById('sub-em-btn'));
+      document.getElementById('sub-ok').classList.add('hidden');
+    };
+    document.getElementById('sub-em-btn').onclick = () => {
+      subMode = 'email';
+      const inp = document.getElementById('sub-input'); inp.type = 'email'; inp.placeholder = 'you@example.in'; inp.value = '';
+      togglePair(document.getElementById('sub-em-btn'), document.getElementById('sub-wa-btn'));
+      document.getElementById('sub-ok').classList.add('hidden');
+    };
+    document.getElementById('sub-form').addEventListener('submit', e => {
+      e.preventDefault();
+      const val = document.getElementById('sub-input').value.trim();
+      const pref = document.getElementById('sub-pref').value;
+      const out = document.getElementById('sub-ok');
+      if (subMode === 'whatsapp') {
+        const d = val.replace(/\D/g, '');
+        if (!((d.length === 10 && /^[6-9]/.test(d)) || (d.length === 12 && /^91[6-9]/.test(d)))) {
+          out.textContent = 'Please enter a valid 10-digit Indian WhatsApp number.';
+          out.classList.remove('hidden'); return;
+        }
+      }
+      out.textContent = `You're in! Priority ${pref} drops will be sent to your ${subMode === 'whatsapp' ? 'WhatsApp' : 'email'}. Unsubscribe anytime.`;
+      out.classList.remove('hidden');
       e.target.reset();
     });
 

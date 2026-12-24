@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { ArrowRight, CheckCircle2, Clock, MapPin, PhoneCall, ShieldCheck, Snowflake, Star } from 'lucide-react';
 import type { TourPackage } from '../../../../packages/shared/src/schemas';
 import { SearchBar } from '../components/SearchBar';
+import { SubscribeBand } from '../components/SubscribeBand';
 import { formatINR, getStoredAttribution } from '../lib/attribution';
 
 interface Review {
@@ -351,6 +352,8 @@ export function HomePage() {
           </form>
         </div>
       </section>
+
+      <SubscribeBand />
     </main>
   );
 }

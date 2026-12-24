@@ -166,6 +166,34 @@ export const VerifyPaymentSchema = z.object({
   razorpaySignature: z.string(),
 });
 
+export const CreateSubscriberSchema = z
+  .object({
+    channel: z.enum(['whatsapp', 'email']),
+    contact: z.string().trim().min(5, 'Enter a valid WhatsApp number or email address').max(120),
+    regionPreference: z
+      .enum(['All Deals', 'Uttarakhand Snow', 'Domestic India', 'Southeast Asia', 'Middle East'])
+      .default('All Deals'),
+    fullName: z.string().trim().max(100).optional().or(z.literal('')),
+    attribution: AttributionSchema.optional(),
+  })
+  .superRefine((val, ctx) => {
+    if (val.channel === 'email' && !z.string().email().safeParse(val.contact).success) {
+      ctx.addIssue({
+        code: z.ZodIssueCode.custom,
+        path: ['contact'],
+        message: 'Please enter a valid email address.',
+      });
+    }
+    if (val.channel === 'whatsapp' && !isValidIndianPhone(val.contact)) {
+      ctx.addIssue({
+        code: z.ZodIssueCode.custom,
+        path: ['contact'],
+        message: 'Please enter a valid 10-digit Indian WhatsApp number starting with 6–9.',
+      });
+    }
+  });
+export type CreateSubscriberInput = z.infer<typeof CreateSubscriberSchema>;
+
 export function normalizeIndianPhone(raw: string): string {
   const digits = raw.replace(/\D/g, '');
   if (digits.length === 10) return `+91${digits}`;

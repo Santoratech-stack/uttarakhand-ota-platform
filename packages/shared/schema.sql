@@ -170,3 +170,16 @@ CREATE TABLE IF NOT EXISTS reviews (
   verified          BOOLEAN NOT NULL DEFAULT TRUE,
   created_at        TIMESTAMPTZ NOT NULL DEFAULT NOW()
 );
+
+CREATE TABLE IF NOT EXISTS subscribers (
+  id                 TEXT PRIMARY KEY,
+  channel            TEXT NOT NULL,
+  contact_normalized TEXT NOT NULL UNIQUE,
+  full_name          TEXT,
+  region_preference  TEXT NOT NULL DEFAULT 'All Deals',
+  status             TEXT NOT NULL DEFAULT 'active',
+  utm_source         TEXT,
+  utm_campaign       TEXT,
+  created_at         TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+  updated_at         TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);

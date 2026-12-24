@@ -82,7 +82,7 @@ export function Footer() {
 
         <div style={{ borderTop: '1px solid rgba(255,255,255,0.1)', paddingTop: '1.25rem', display: 'flex', justifyContent: 'space-between', flexWrap: 'wrap', gap: '0.75rem', fontSize: '0.8rem' }}>
           <span>© 2026 DoonPeak Journeys Pvt. Ltd. All prices in INR with GST breakup.</span>
-          <span>Powered by Automated WhatsApp Cloud &amp; Razorpay Verified Checkout</span>
+          <span>Instant WhatsApp Concierge &amp; Secure Online Checkout</span>
         </div>
       </div>
     </footer>

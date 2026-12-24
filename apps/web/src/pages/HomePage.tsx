@@ -275,7 +275,7 @@ export function HomePage() {
               <div className="dp-eyebrow">Verified Guest Stories</div>
               <h2>Trusted by Families &amp; Explorers Across India</h2>
             </div>
-            <p>Every review below is linked to a completed Razorpay-verified booking operated out of our Dehradun desk.</p>
+            <p>Every review below is linked to a completed verified booking operated out of our Dehradun desk.</p>
           </div>
 
           <div className="dp-review-grid">
@@ -312,7 +312,7 @@ export function HomePage() {
             <div style={{ display: 'grid', gap: '0.55rem', fontSize: '0.9rem', color: 'rgba(255,255,255,0.82)' }}>
               <span>✓ Automatic +91 deduplication — never spammed by multiple agents</span>
               <span>✓ Custom flight + heated hotel + snow-chain cab bundles</span>
-              <span>✓ Razorpay-Protected Instant Checkout with instant GST PDF voucher</span>
+              <span>✓ Secure Instant Online Checkout with GST PDF voucher</span>
             </div>
           </div>
 

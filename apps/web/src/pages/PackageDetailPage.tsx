@@ -299,12 +299,12 @@ export function PackageDetailPage() {
       });
       const data = await res.json().catch(() => ({}));
       if (!res.ok) {
-        setBkErr(data.error || 'Unable to create Razorpay order.');
+        setBkErr(data.error || 'Unable to create booking order.');
       } else {
         setOrderInfo(data);
       }
     } catch {
-      setBkErr('Network error while creating Razorpay order. Please retry.');
+      setBkErr('Network error while creating booking order. Please retry.');
     } finally {
       setBkBusy(false);
     }
@@ -453,7 +453,7 @@ export function PackageDetailPage() {
             <div className="dp-panel" id="package-reviews">
               <h2 style={{ fontFamily: 'var(--font-serif)', fontSize: '1.8rem', marginBottom: '0.3rem' }}>Verified Guest Reviews</h2>
               <p style={{ color: 'var(--ink-muted)', fontSize: '0.88rem', marginBottom: '1rem' }}>
-                Feedback from Razorpay-verified bookings operated on this itinerary.
+                Feedback from verified bookings operated on this itinerary.
               </p>
               {reviews.length === 0 ? (
                 <p style={{ fontSize: '0.9rem', color: 'var(--ink-muted)', fontStyle: 'italic' }}>
@@ -616,7 +616,7 @@ export function PackageDetailPage() {
                 disabled={quoteLoading || !breakdown}
                 onClick={() => { setShowBookModal(true); setOrderInfo(null); setConfirmed(null); setBkErr(''); }}
               >
-                <Lock size={15} /> Book Now (Razorpay Verified)
+                <Lock size={15} /> Book Now (Secure Checkout)
               </button>
               <button
                 type="button"
@@ -700,7 +700,7 @@ export function PackageDetailPage() {
         >
           <div className="dp-modal" onClick={(e) => e.stopPropagation()}>
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1rem' }}>
-              <h3 id="book-modal-title" style={{ fontFamily: 'var(--font-serif)', fontSize: '1.65rem' }}>Secure Razorpay Checkout</h3>
+              <h3 id="book-modal-title" style={{ fontFamily: 'var(--font-serif)', fontSize: '1.65rem' }}>Secure Online Checkout</h3>
               <button type="button" className="btn btn-outline" aria-label="Close modal" onClick={() => setShowBookModal(false)} style={{ padding: '0.35rem 0.65rem' }}>
                 <X size={16} />
               </button>
@@ -710,7 +710,7 @@ export function PackageDetailPage() {
               <div style={{ display: 'grid', gap: '0.9rem' }} id="booking-confirmed-panel">
                 <div className="dp-alert-ok">
                   <strong>Booking Confirmed ({confirmed.bookingRef})!</strong>
-                  <br />Payment verified via HMAC-SHA256 · Paid {formatINR(confirmed.paidAmountInr)} · CRM Stage: <strong>{confirmed.stage}</strong>
+                  <br />Payment received · Paid {formatINR(confirmed.paidAmountInr)}.
                   <br />Receipt &amp; PDF voucher dispatched on WhatsApp automatically.
                 </div>
                 <div style={{ display: 'flex', gap: '0.6rem', flexWrap: 'wrap' }}>
@@ -724,15 +724,14 @@ export function PackageDetailPage() {
               <div style={{ display: 'grid', gap: '0.9rem' }} id="razorpay-order-panel">
                 <div className="dp-breakdown" style={{ margin: 0 }}>
                   <div className="dp-brow"><span>Booking Ref</span><strong>{orderInfo.bookingRef}</strong></div>
-                  <div className="dp-brow"><span>Razorpay Order ID</span><code>{orderInfo.razorpay.orderId}</code></div>
-                  <div className="dp-brow"><span>Gateway Mode</span><strong>{orderInfo.razorpay.mode.toUpperCase()}</strong></div>
+                  <div className="dp-brow"><span>Order ID</span><code>{orderInfo.razorpay.orderId}</code></div>
                   <div className="dp-brow dp-brow-total"><span>Payable Now</span><span>{formatINR(orderInfo.payableAmountInr)}</span></div>
                 </div>
                 {bkErr && <div className="dp-alert-err">{bkErr}</div>}
                 {orderInfo.testModeHelper && (
                   <button type="button" id="btn-complete-test-payment" className="btn btn-gold" disabled={bkBusy} onClick={completeTestPayment}>
                     <ShieldCheck size={16} />
-                    {bkBusy ? 'Verifying Signature & Generating PDF…' : `Simulate Razorpay Test Payment (${formatINR(orderInfo.payableAmountInr)})`}
+                    {bkBusy ? 'Confirming & Generating PDF…' : `Complete Test Payment (${formatINR(orderInfo.payableAmountInr)})`}
                   </button>
                 )}
               </div>
@@ -764,7 +763,7 @@ export function PackageDetailPage() {
 
                 {bkErr && <div className="dp-alert-err">{bkErr}</div>}
                 <button type="submit" id="btn-create-order" className="btn btn-dark" disabled={bkBusy}>
-                  {bkBusy ? 'Creating Order…' : 'Proceed to Razorpay Order'}
+                  {bkBusy ? 'Creating Order…' : 'Proceed to Secure Checkout'}
                 </button>
               </form>
             )}

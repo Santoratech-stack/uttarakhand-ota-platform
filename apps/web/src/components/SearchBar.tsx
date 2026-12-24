@@ -275,7 +275,7 @@ export function SearchBar({ onPackageFilter }: Props) {
       });
       const data = await res.json().catch(() => ({}));
       if (!res.ok) {
-        setFormErr(data.error || 'Unable to create Razorpay order.');
+        setFormErr(data.error || 'Unable to create booking order.');
         return;
       }
       setOrderInfo(data);
@@ -604,7 +604,7 @@ export function SearchBar({ onPackageFilter }: Props) {
                 Live {results.type.charAt(0).toUpperCase() + results.type.slice(1)} Availability
               </strong>
               <div style={{ fontSize: '0.78rem', color: '#5a6270' }}>
-                Live Rates · Exact INR with GST · Instant WhatsApp Quote or Razorpay Booking
+                Live Rates · Exact INR with GST · Instant WhatsApp Quote or Instant Booking
               </div>
             </div>
             <button type="button" className="btn btn-outline" onClick={() => setResults(null)} style={{ padding: '0.4rem 0.8rem' }}>
@@ -799,7 +799,7 @@ export function SearchBar({ onPackageFilter }: Props) {
                 {formErr && <div className="dp-alert-err" role="alert">{formErr}</div>}
                 {orderInfo.testModeHelper && (
                   <button type="button" className="btn btn-gold" disabled={busy} onClick={simulatePayment}>
-                    <ShieldCheck size={16} /> {busy ? 'Verifying…' : `Simulate Razorpay Test Payment (${formatINR(orderInfo.payableAmountInr)})`}
+                    <ShieldCheck size={16} /> {busy ? 'Verifying…' : `Complete Test Payment (${formatINR(orderInfo.payableAmountInr)})`}
                   </button>
                 )}
               </div>
@@ -809,7 +809,7 @@ export function SearchBar({ onPackageFilter }: Props) {
                 <div className="dp-light-field"><label htmlFor="inv-bk-phone">Mobile (+91)</label><input id="inv-bk-phone" required value={phone} onChange={(e) => setPhone(e.target.value)} placeholder="9876543210" /></div>
                 <div className="dp-light-field"><label htmlFor="inv-bk-email">Email (for GST Invoice)</label><input id="inv-bk-email" type="email" required value={email} onChange={(e) => setEmail(e.target.value)} placeholder="rohan@example.in" /></div>
                 {formErr && <div className="dp-alert-err" role="alert">{formErr}</div>}
-                <button type="submit" className="btn btn-dark" disabled={busy}>{busy ? 'Creating Order…' : 'Proceed to Razorpay Order'}</button>
+                <button type="submit" className="btn btn-dark" disabled={busy}>{busy ? 'Creating Order…' : 'Proceed to Secure Checkout'}</button>
               </form>
             )}
           </div>
